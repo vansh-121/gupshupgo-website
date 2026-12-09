@@ -1,4 +1,4 @@
-import { ArrowLeft, Trash2, AlertTriangle, ShieldCheck, Mail, Clock } from "lucide-react";
+import { ArrowLeft, Trash2, AlertTriangle, ShieldCheck, Mail, Clock, Smartphone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import SiteShell from "@/components/layout/SiteShell";
@@ -49,7 +49,7 @@ export default function DeleteAccount() {
           </h1>
 
         </div>
-        <p className="mb-48px text-14 leading-140 text-ink-secondary">Last Updated: March 9, 2026</p>
+        <p className="mb-48px text-14 leading-140 text-ink-secondary">Last Updated: December 1, 2026</p>
 
         {/* Warning Banner — status-error tint carries the boundary, no `border` (Req 4.3). */}
         <div className="mb-48px flex items-start gap-12px rounded-8 bg-status-error/10 p-20px">
@@ -64,14 +64,33 @@ export default function DeleteAccount() {
           {/* Steps to Request Deletion */}
           <Section title="How to Request Account Deletion">
             <p>
-              To delete your GupShupGo account and all associated data, send us an email request using the steps below. We will process your request and permanently delete your account within <strong className="font-medium text-ink-high">7 business days</strong>.
+              You can delete your GupShupGo account <strong className="font-medium text-ink-high">instantly inside the app</strong>, or send us an email request if you no longer have the app installed. Email requests are processed within <strong className="font-medium text-ink-high">7 business days</strong>.
             </p>
 
-            <div className="mt-16px">
+            <div className="mt-16px space-y-16px">
+              <div className="rounded-8 bg-layer-1 p-20px shadow-hairline-12-elevated">
+                <h3 className="mb-16px flex items-center gap-8px text-19 font-medium leading-130 text-ink-high">
+                  <Smartphone className="h-4 w-4 text-ink-accent" aria-hidden="true" />
+                  Option 1: Instant In-App Deletion (Recommended)
+                </h3>
+                <ul className="list-disc space-y-12px pl-20px text-14 leading-140 text-ink-high">
+                  <li>
+                    Open <strong className="font-medium text-ink-high">GupShupGo</strong> and sign in to the account you want to delete.
+                  </li>
+                  <li>
+                    Go to <strong className="font-medium text-ink-high">Settings</strong> and tap{" "}
+                    <strong className="font-medium text-ink-high">Delete account</strong>.
+                  </li>
+                  <li>
+                    Type <strong className="font-medium text-ink-high">DELETE</strong> when prompted and confirm. Your account and cloud data are removed immediately.
+                  </li>
+                </ul>
+              </div>
+
               <div className="rounded-8 bg-layer-1 p-20px shadow-hairline-12-elevated">
                 <h3 className="mb-16px flex items-center gap-8px text-19 font-medium leading-130 text-ink-high">
                   <Mail className="h-4 w-4 text-ink-accent" aria-hidden="true" />
-                  Request Deletion via Email
+                  Option 2: Request Deletion via Email
                 </h3>
                 <ol className="list-decimal space-y-12px pl-20px text-14 leading-140 text-ink-high">
                   <li>
