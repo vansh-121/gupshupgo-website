@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 
 import ProPage from "@/pages/ProPage";
+import { PLAY_STORE_URL, PRO_ANDROID_INTENT_URL } from "@/config/app";
 import {
   PRO_ADDONS,
   PRO_COMPARISON_CATEGORIES,
@@ -83,5 +84,19 @@ describe("GupShupGo Pro page (/pro)", () => {
     expect(types).toContain("SoftwareApplication");
     expect(types).toContain("BreadcrumbList");
     expect(types).toContain("FAQPage");
+  });
+
+  it("keeps the compare toggle inside the comparison container and builds an Android Pro deep link with Play Store fallback", () => {
+    renderWithProviders(<ProPage />, { route: "/pro" });
+
+    const container = screen.getByTestId("pro-comparison-container");
+    const toggle = screen.getByTestId("pro-compare-toggle");
+    expect(container.contains(toggle)).toBe(true);
+
+    expect(PRO_ANDROID_INTENT_URL).toContain("intent://www.gupshupgo.app/open/pro#Intent");
+    expect(PRO_ANDROID_INTENT_URL).toContain("package=com.gupshupgo.app");
+    expect(PRO_ANDROID_INTENT_URL).toContain(
+      `S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)}`,
+    );
   });
 });

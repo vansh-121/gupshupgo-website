@@ -464,8 +464,8 @@ export default function ProPage() {
               </p>
 
               <div className="mt-32px flex flex-col items-center justify-center gap-12px sm:flex-row">
-                <DownloadButton variant="hero" className="w-full sm:w-auto">
-                  Get GupShupGo on Google Play
+                <DownloadButton variant="hero" deepLink="pro" className="w-full sm:w-auto">
+                  Get GupShupGo Pro
                 </DownloadButton>
                 <Link
                   to="/compare"

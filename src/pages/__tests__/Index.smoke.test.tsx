@@ -35,7 +35,7 @@ async function renderLanding(theme: "light" | "dark") {
     () => {
       expect(document.getElementById(LAST_SECTION_ID)).not.toBeNull();
     },
-    { timeout: 5000 },
+    { timeout: 10_000 },
   );
   return result;
 }

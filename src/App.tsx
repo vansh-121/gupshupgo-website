@@ -57,6 +57,7 @@ const App = () => (
               <Route path="/gupshupgo-vs-whatsapp" element={<CompareWhatsApp />} />
               <Route path="/gupshupgo-vs-telegram" element={<CompareTelegram />} />
               <Route path="/pro" element={<ProPage />} />
+              <Route path="/open/pro" element={<ProPage />} />
               <Route path="/u/:username" element={<PublicProfile />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

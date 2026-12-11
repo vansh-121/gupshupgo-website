@@ -11,6 +11,20 @@ export const SITE_URL = 'https://www.gupshupgo.app';
 export const PLATFORM_LABEL = 'Available on Android';
 
 /**
+ * Android intent URI that opens GupShupGo's in-app Pro screen directly
+ * (`https://www.gupshupgo.app/open/pro`) when installed, and automatically
+ * falls back to Google Play when the app is not installed.
+ */
+export const PRO_ANDROID_INTENT_URL =
+  `intent://www.gupshupgo.app/open/pro#Intent;scheme=https;package=${PACKAGE_NAME};` +
+  `S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)};end`;
+
+/** True when running in an Android mobile browser. */
+export function isAndroidBrowser(): boolean {
+  return typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+}
+
+/**
  * Support inbox shown on the contact, support, and account-deletion pages.
  *
  * Kept here so the address lives in exactly one place instead of being hardcoded

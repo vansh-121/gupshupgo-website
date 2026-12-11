@@ -153,20 +153,21 @@ export interface CardFeatureItem {
  * Head-to-head comparison rows for the side-by-side Free vs Pro cards.
  *
  * Every index `i` in `FREE_CARD_FEATURES` maps directly to `PRO_CARD_FEATURES[i]`:
- *   - Rows 0–9 lead with exact Free limits / missing features vs Pro unlocks.
- *   - Rows 10–13 confirm the shared privacy & core capabilities both tiers include.
+ *   - Rows 0–9 lead with exact numeric Free limits & missing perks (`included: false`
+ *     → rendered with `-` on Free vs highlighted `✓` on Pro for instant visual contrast).
+ *   - Rows 10–13 confirm the shared privacy & core capabilities both tiers include (`✓`).
  */
 export const FREE_CARD_FEATURES: readonly CardFeatureItem[] = [
-  { title: 'Ad-free experience (ads on free tier)', included: false },
-  { title: 'Daily Gup AI messages (limited quota)', included: true },
-  { title: 'Lock 1 chat with biometrics', included: true },
-  { title: 'Ghost Status (private Moments viewing)', included: false },
-  { title: 'Photo & 30-second video Moments', included: true },
-  { title: 'Voice notes up to 2 minutes', included: true },
-  { title: 'Plain-text (.txt) chat export', included: true },
-  { title: 'Live screen sharing in calls', included: false },
-  { title: 'Light, dark & preset wallpapers', included: true },
-  { title: 'Bond Restore via points or rewarded ad', included: true },
+  { title: 'Ad-supported experience', included: false },
+  { title: '10 Gup AI messages / day', included: false },
+  { title: 'Voice Transcription via ad only (max 3 / day)', included: false },
+  { title: 'Catch-Up unread summaries', included: false },
+  { title: '1 locked chat max', included: false },
+  { title: 'No Ghost Status (private Moments viewing)', included: false },
+  { title: '30-second video & 1600px photo Moments', included: false },
+  { title: '2-minute voice notes & 1280px compressed photos', included: false },
+  { title: 'Plain-text (.txt) export only (no unlimited PDF)', included: false },
+  { title: 'Live screen sharing, custom icons & weekly Bond Restore', included: false },
   { title: 'Signal E2EE on chats, media & calls', included: true },
   { title: 'Offline Bluetooth & Wi-Fi Direct mesh', included: true },
   { title: 'PIN-protected Vault & View-once media', included: true },
@@ -175,15 +176,15 @@ export const FREE_CARD_FEATURES: readonly CardFeatureItem[] = [
 
 export const PRO_CARD_FEATURES: readonly string[] = [
   '100% ad-free across every screen',
-  'Expanded Gup AI + unlimited Transcription & Catch-Up',
+  '100 Gup AI messages / day (10× more)',
+  'Unlimited instant Voice Note Transcription',
+  'Unlimited Catch-Up unread chat summaries',
   'Unlimited Biometric Chat Lock + auto-relock',
-  'Ghost Status — view Moments privately',
-  'HD photo & 90-second video Moments',
-  'Unlimited voice notes & HD media uploads',
+  'Ghost Status — view Moments invisibly',
+  '90-second video & HD 2560px photo Moments',
+  'Unlimited voice notes & crisp HD 2560px chat photos',
   'Unlimited styled PDF export with bubbles & photos',
-  'Live real-time screen sharing in HD calls',
-  'Exclusive themes, gallery wallpapers & app icons',
-  '1 free Bond Restore weekly + Pro badge',
+  'Live screen sharing, 5 app icons, wallpapers & 1 free Bond Restore / wk',
   'Signal E2EE on chats, media & calls',
   'Offline Bluetooth & Wi-Fi Direct mesh',
   'PIN-protected Vault & View-once media',
@@ -262,17 +263,17 @@ export const PRO_COMPARISON_CATEGORIES: readonly ComparisonMatrixCategory[] = [
       {
         name: 'Gup AI Assistant Thread',
         desc: 'Chat with our built-in assistant for drafting, ideas, and quick answers',
-        free: 'Daily allowance',
+        free: '10 messages / day',
         freeType: 'limit',
-        pro: 'Expanded daily quota',
+        pro: '100 messages / day',
         proType: 'highlight',
       },
       {
         name: 'Voice Note Transcription',
         desc: 'Turn long voice notes into readable text on demand inside any chat',
-        free: 'Unlock 1 via rewarded ad',
+        free: 'Rewarded ad (max 3 / day)',
         freeType: 'limit',
-        pro: 'Unlimited',
+        pro: 'Unlimited instant',
         proType: 'highlight',
       },
       {
@@ -300,25 +301,25 @@ export const PRO_COMPARISON_CATEGORIES: readonly ComparisonMatrixCategory[] = [
       {
         name: '24-Hour Moments (Status Updates)',
         desc: 'Share ephemeral text, photo, and video Moments with encrypted replies',
-        free: 'Photos & 30s video',
+        free: '1600px photo & 30s video',
         freeType: 'limit',
-        pro: 'HD photos & 90s video',
+        pro: 'HD 2560px photo & 90s video',
         proType: 'highlight',
       },
       {
         name: 'Voice-Note Duration',
         desc: 'Record and send encrypted voice messages in any chat',
-        free: 'Up to 2 minutes',
+        free: '2 minutes max',
         freeType: 'limit',
         pro: 'Unlimited duration',
         proType: 'highlight',
       },
       {
-        name: 'HD Media & File Uploads',
-        desc: 'Send crisp original-quality photos and larger attachments',
-        free: 'Standard quality',
+        name: 'HD Chat Photos & Media',
+        desc: 'Send crisp high-resolution photos without aggressive downscaling',
+        free: '1280px standard',
         freeType: 'limit',
-        pro: 'HD & larger uploads',
+        pro: 'HD 2560px quality',
         proType: 'highlight',
       },
       {
