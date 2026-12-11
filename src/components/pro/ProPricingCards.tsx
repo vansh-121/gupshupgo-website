@@ -1,0 +1,295 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Crown,
+  Flame,
+  Minus,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+import DownloadButton from "@/components/DownloadButton";
+import Pill from "@/components/Pill";
+import {
+  FREE_CARD_FEATURES,
+  PRO_ADDONS,
+  PRO_CARD_FEATURES,
+  PRO_PLANS,
+} from "@/data/proBenefits";
+import { cn } from "@/lib/utils";
+
+const INITIAL_VISIBLE_COUNT = 7;
+
+export interface ProPricingCardsProps {
+  /**
+   * When true (on the dedicated `/pro` page), omits the link to `/pro` below
+   * the cards since the user is already on that page.
+   */
+  readonly onProPage?: boolean;
+  /** Surface class for the cards so they stay raised against the parent band. */
+  readonly cardSurface?: string;
+  readonly className?: string;
+}
+
+/**
+ * Side-by-side Free vs. GupShupGo Pro cards + One-Time Add-On Packs strip.
+ *
+ * Modeled on the Locksy Pro pricing layout while using GupShupGo's Nova token
+ * layer (`bg-layer-*`, `shadow-hairline-12`, `bg-brand`, `text-ink-*`) so it
+ * looks cohesive in both light and dark themes.
+ */
+export default function ProPricingCards({
+  onProPage = false,
+  cardSurface = "bg-layer-0",
+  className,
+}: ProPricingCardsProps) {
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleFree = showAll
+    ? FREE_CARD_FEATURES
+    : FREE_CARD_FEATURES.slice(0, INITIAL_VISIBLE_COUNT);
+  const visiblePro = showAll
+    ? PRO_CARD_FEATURES
+    : PRO_CARD_FEATURES.slice(0, INITIAL_VISIBLE_COUNT);
+
+  return (
+    <div className={cn("mx-auto w-full max-w-[1040px]", className)}>
+      {/* Side-by-side Free vs Pro cards */}
+      <div className="grid items-stretch gap-20px bp810:grid-cols-2">
+        {/* Free card */}
+        <div
+          data-testid="pro-card-free"
+          className={cn(
+            "flex flex-col rounded-8 p-24px shadow-hairline-12 bp810:p-36px",
+            cardSurface,
+          )}
+        >
+          <div className="flex items-center justify-between gap-12px">
+            <p className="text-14 font-medium leading-140 text-ink-secondary">Free Core</p>
+            <Pill tint="mid">Free forever</Pill>
+          </div>
+
+          <p className="mt-16px flex items-baseline gap-8px">
+            <span className="text-h2-xs font-medium text-ink-high bp480:text-h2-sm">Free</span>
+            <span className="text-14 leading-140 text-ink-secondary">forever</span>
+          </p>
+          <p className="mt-8px text-14 leading-140 text-ink-secondary">
+            Full Signal-protocol encryption, HD calls, offline Bluetooth mesh, and the Vault — no
+            card required.
+          </p>
+
+          <div className="mt-24px">
+            <DownloadButton
+              variant="header"
+              className="min-h-[48px] w-full justify-center bg-layer-2 px-20px text-16 text-ink-high shadow-hairline-12 hover:bg-layer-3"
+            >
+              Download Free on Google Play
+            </DownloadButton>
+          </div>
+
+          <div aria-hidden="true" className="my-28px h-px w-full bg-hairline-12" />
+
+          <ul className="space-y-12px">
+            {visibleFree.map((item) => (
+              <li
+                key={item.title}
+                className={cn(
+                  "flex items-start gap-12px text-14 leading-140",
+                  item.included ? "text-ink-high" : "text-ink-secondary/75",
+                )}
+              >
+                {item.included ? (
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-ink-high/80"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Minus
+                    className="mt-0.5 h-4 w-4 shrink-0 text-ink-secondary/60"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>
+                  {item.title}
+                  {!item.included && <span className="sr-only"> (not included)</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Pro card */}
+        <div
+          data-testid="pro-card-upgrade"
+          className={cn(
+            "relative flex flex-col overflow-hidden rounded-8 p-24px shadow-hairline-12-elevated ring-1 ring-brand/40 bp810:p-36px",
+            cardSurface,
+          )}
+        >
+          {/* Subtle top brand accent bar */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-brand"
+          />
+
+          <div className="flex flex-wrap items-center justify-between gap-12px">
+            <p className="inline-flex items-center gap-8px text-14 font-medium leading-140 text-ink-high">
+              <Crown className="h-4 w-4 text-ink-accent" aria-hidden="true" />
+              GupShupGo Pro
+            </p>
+            <Pill tint="soft">Free trial · Lifetime pass</Pill>
+          </div>
+
+          <p className="mt-16px flex flex-wrap items-baseline gap-x-8px gap-y-4px">
+            <span className="text-h2-xs font-medium text-ink-high bp480:text-h2-sm">Go Pro</span>
+            <span className="text-14 leading-140 text-ink-secondary">via Google Play</span>
+          </p>
+          <p className="mt-8px text-14 leading-140 text-ink-secondary">
+            100% ad-free with every limit unlocked. Pick a flexible plan or pay once for life —
+            exact pricing shown in your currency in-app.
+          </p>
+
+          {/* 4 Google Play billing options */}
+          <div className="mt-20px grid grid-cols-2 gap-8px">
+            {PRO_PLANS.map((plan) => (
+              <div
+                key={plan.id}
+                className={cn(
+                  "rounded-8 px-12px py-10px shadow-hairline-12",
+                  plan.highlight ? "bg-pill-soft/60" : "bg-layer-1",
+                )}
+              >
+                <div className="flex items-center justify-between gap-6px">
+                  <span className="text-14 font-medium leading-130 text-ink-high">{plan.name}</span>
+                  {plan.badge ? (
+                    <span className="rounded-pill bg-brand/15 px-6px py-2px text-12 font-medium leading-100 text-ink-accent">
+                      {plan.badge}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-4px text-12 leading-130 text-ink-secondary">{plan.cadence}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-20px">
+            <DownloadButton variant="hero" className="w-full justify-center">
+              Get GupShupGo Pro on Google Play
+            </DownloadButton>
+          </div>
+
+          <div aria-hidden="true" className="my-28px h-px w-full bg-hairline-12" />
+
+          <ul className="space-y-12px">
+            {visiblePro.map((feature) => (
+              <li
+                key={feature}
+                className="flex items-start gap-12px text-14 leading-140 text-ink-high"
+              >
+                <Check
+                  className="mt-0.5 h-4 w-4 shrink-0 text-ink-accent"
+                  aria-hidden="true"
+                />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* One-time add-on packs strip */}
+      <div
+        data-testid="pro-addons-strip"
+        className={cn(
+          "mt-20px rounded-8 p-20px shadow-hairline-12 bp810:p-24px",
+          cardSurface,
+        )}
+      >
+        <div className="flex flex-col gap-16px bp810:flex-row bp810:items-center bp810:justify-between">
+          <div>
+            <p className="text-12 font-medium uppercase leading-130 tracking-wider text-ink-accent">
+              No subscription required
+            </p>
+            <h3 className="mt-4px text-19 font-medium leading-130 text-ink-high">
+              One-Time Add-On Packs &amp; Taste of Pro
+            </h3>
+            <p className="mt-4px text-14 leading-140 text-ink-secondary">
+              Need extra AI messages or streak protection without subscribing? Top up inside the app,
+              or watch a short rewarded ad to unlock a single PDF export or Voice Transcription free.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-16px grid gap-12px bp810:grid-cols-2">
+          {PRO_ADDONS.map((addon, index) => {
+            const Icon = index === 0 ? Sparkles : Flame;
+            return (
+              <div
+                key={addon.id}
+                className="flex items-start gap-12px rounded-8 bg-layer-1 p-16px shadow-hairline-12"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-36px w-36px shrink-0 items-center justify-center rounded-8 bg-pill-soft text-pill-soft-fg"
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-8px">
+                    <p className="text-15 font-medium leading-130 text-ink-high">{addon.name}</p>
+                    <Pill tint="soft">{addon.badge}</Pill>
+                  </div>
+                  <p className="mt-4px text-14 leading-140 text-ink-secondary">{addon.subtitle}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Expand toggle + Full Pro page link + Google Play trust line */}
+      <div className="mt-24px flex flex-col items-center gap-16px text-center">
+        <div className="flex flex-wrap items-center justify-center gap-20px">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            aria-expanded={showAll}
+            className="inline-flex min-h-[44px] items-center gap-6px text-14 font-medium leading-140 text-ink-secondary transition-standard hover:text-ink-high"
+          >
+            {showAll ? "Show fewer features" : "Compare all features"}
+            <ChevronDown
+              className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")}
+              aria-hidden="true"
+            />
+          </button>
+
+          {!onProPage ? (
+            <Link
+              to="/pro"
+              className="inline-flex min-h-[44px] items-center gap-6px text-14 font-medium leading-140 text-ink-accent underline-offset-4 transition-standard hover:underline"
+            >
+              See full Pro comparison &amp; FAQ
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          ) : null}
+        </div>
+
+        <p className="flex flex-wrap items-center justify-center gap-x-8px gap-y-4px text-12 leading-130 text-ink-secondary">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-ink-accent" aria-hidden="true" />
+          <span>
+            Billed securely via Google Play · Cancel recurring plans anytime · See our{" "}
+            <Link
+              to="/terms"
+              className="text-ink-high underline underline-offset-4 transition-standard hover:text-ink-accent"
+            >
+              subscription terms
+            </Link>
+          </span>
+        </p>
+      </div>
+    </div>
+  );
+}

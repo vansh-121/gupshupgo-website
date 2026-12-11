@@ -5,8 +5,11 @@ import {
   CircleDashed,
   CirclePlay,
   Crown,
+  Download,
   Eye,
   FileText,
+  Globe,
+  KeyRound,
   Link,
   Link2,
   Lock,
@@ -30,7 +33,7 @@ import { PRO_LAUNCHED } from '@/config/app';
 import type { SectionId } from '@/data/sections';
 
 /**
- * Feature content module — the single source of truth for the 23 shipped app
+ * Feature content module — the single source of truth for the 26 shipped app
  * capabilities (Requirements 4.1, 4.2, 4.3, 4.4, 4.5).
  *
  * Every description states only capabilities that the Android app ships today.
@@ -38,8 +41,8 @@ import type { SectionId } from '@/data/sections';
  *
  * ## Pro gating
  *
- * `FEATURES` always holds all 23 entries so nothing is lost while the app's
- * `pro_enabled` flag is off. Consumers render `VISIBLE_FEATURES` and ask
+ * `FEATURES` always holds all 26 entries so nothing is lost if the app's
+ * `pro_enabled` flag is toggled. Consumers render `VISIBLE_FEATURES` and ask
  * `showProLabel(feature)` before drawing a Pro badge, so the whole Pro surface
  * follows `PRO_LAUNCHED` (see `src/config/app.ts`) rather than being deleted.
  */
@@ -65,6 +68,8 @@ export interface Feature {
    * copy makes no Pro claim. Surfaced only when `PRO_LAUNCHED`.
    */
   readonly proNote?: string;
+  /** Short visible pill label accompanying `proNote` when `PRO_LAUNCHED`. */
+  readonly proBadge?: string;
   /** Requirement 4.2 — every entry carries an icon. */
   readonly Icon: LucideIcon;
   readonly category: FeatureCategory;
@@ -134,9 +139,10 @@ export const FEATURES: readonly Feature[] = [
   },
   {
     id: 'status',
-    name: 'Status updates',
-    description: 'Post text statuses and watch updates in the status viewer.',
-    proNote: 'Photo and video statuses require GupShupGo Pro.',
+    name: 'Moments (status updates)',
+    description: 'Share 24-hour text, photo, and 30-second video Moments with encrypted in-chat replies.',
+    proNote: 'Pro raises Moments to HD photos, 90-second videos, and private Ghost Status viewing.',
+    proBadge: 'HD & 90s in Pro',
     Icon: CirclePlay,
     category: 'social',
     isPro: false,
@@ -145,7 +151,7 @@ export const FEATURES: readonly Feature[] = [
     id: 'arcade',
     name: 'Gup Arcade',
     description:
-      'Earn Gup Points, take on challenges, climb the leaderboard, and keep chat streaks called bonds alive with streak restore.',
+      'Earn Gup Points, take on challenges, climb the leaderboard, and keep chat streaks called bonds alive with streak restore and automatic Streak Freezes.',
     Icon: CircleDashed,
     category: 'arcade',
     isPro: false,
@@ -155,7 +161,7 @@ export const FEATURES: readonly Feature[] = [
     id: 'pro',
     name: 'GupShupGo Pro',
     description:
-      'Subscribe monthly or yearly, with purchase restore, to unlock media statuses, screen sharing, exclusive themes, longer voice messages, larger uploads, a weekly free bond restore, a Pro badge, and chat export.',
+      'Go completely ad-free with Weekly, Monthly, Yearly (with free trial), or Founder Lifetime plans — unlocking expanded Gup AI, Voice Transcription, Catch-Up summaries, Ghost Status, Unlimited Chat Lock, HD photos & 90s Moments, unlimited voice notes, Screen Sharing, styled PDF export, custom wallpapers & app icons, and a weekly free Bond Restore.',
     Icon: Crown,
     category: 'account',
     isPro: false,
@@ -224,8 +230,8 @@ export const FEATURES: readonly Feature[] = [
   },
   {
     id: 'themes',
-    name: 'Light & dark themes',
-    description: 'Switch the app between light and dark, and give each conversation its own background and bubble colours.',
+    name: 'Themes, wallpapers & app icons',
+    description: 'Switch between light and dark mode, customise per-chat bubble colours and backgrounds, and choose custom gallery wallpapers or app icons with Pro.',
     Icon: SunMoon,
     category: 'account',
     isPro: false,
@@ -280,9 +286,43 @@ export const FEATURES: readonly Feature[] = [
     id: 'ai',
     name: 'Gup AI',
     description:
-      'Chat with the built-in Gup AI assistant in its own thread, kept on your device and separate from your encrypted conversations.',
+      'Chat with our built-in Gup AI assistant in its own separate thread, plus transcribe voice notes and summarise unread messages on demand.',
+    proNote: 'Pro expands your daily Gup AI limit and unlocks unlimited Voice Transcription and Catch-Up summaries.',
+    proBadge: 'Expanded in Pro',
     Icon: Sparkles,
     category: 'messaging',
+    isPro: false,
+  },
+  {
+    id: 'chat-lock',
+    name: 'Chat Lock & Ghost Mode',
+    description:
+      'Lock individual chats behind your fingerprint or screen lock with configurable auto-relock timing, and view Moments privately without showing up as a viewer.',
+    proNote: 'Lock 1 chat free; unlock Unlimited Chat Lock and Ghost Status with Pro.',
+    proBadge: '1 free · Unlimited Pro',
+    Icon: KeyRound,
+    category: 'privacy',
+    isPro: false,
+    detailSectionId: 'privacy',
+  },
+  {
+    id: 'chat-export',
+    name: 'Chat export (TXT & PDF)',
+    description:
+      'Export any conversation right from your device as searchable plain text (.txt) for free, or as a styled PDF with message bubbles, dates, and photos.',
+    proNote: 'Styled PDF export is unlimited with Pro, or unlock a single PDF by watching a short ad.',
+    proBadge: 'PDF in Pro',
+    Icon: Download,
+    category: 'messaging',
+    isPro: false,
+  },
+  {
+    id: 'multilingual',
+    name: '16 languages',
+    description:
+      'Use GupShupGo natively in 16 languages including English, Hindi, Spanish, Arabic, French, German, Japanese, Tamil, Telugu, Bengali, Urdu, and more.',
+    Icon: Globe,
+    category: 'account',
     isPro: false,
   },
 ];

@@ -103,28 +103,27 @@ const ROWS_BP1200: GridPlan = PRO_LAUNCHED
     [c("encryption", 6), c("mesh", 6)],
     [c("pro", 6), c("ai", 6)],
     [c("anonymous", 4), c("arcade", 4), c("calls", 4)],
-    [c("messaging", 4), c("documents", 4), c("view-once", 4)],
-    [c("search", 3), c("location", 3), c("link-previews", 3), c("vault", 3)],
-    [c("status", 3), c("screen-share", 3), c("call-logs", 3), c("qr-add", 3)],
-    [c("public-profile", 3), c("contacts", 3), c("phone-auth", 3), c("notifications", 3)],
-    [c("themes", 12)],
+    [c("messaging", 4), c("chat-lock", 4), c("view-once", 4)],
+    [c("documents", 3), c("search", 3), c("location", 3), c("link-previews", 3)],
+    [c("vault", 3), c("status", 3), c("screen-share", 3), c("chat-export", 3)],
+    [c("call-logs", 3), c("qr-add", 3), c("public-profile", 3), c("contacts", 3)],
+    [c("phone-auth", 3), c("notifications", 3), c("themes", 3), c("multilingual", 3)],
   ]
   : [
     [c("encryption", 6), c("mesh", 6)],
     [c("ai", 6), c("anonymous", 6)],
     [c("arcade", 4), c("calls", 4), c("messaging", 4)],
-    [c("documents", 4), c("view-once", 4), c("search", 4)],
-    [c("location", 3), c("link-previews", 3), c("vault", 3), c("status", 3)],
-    [c("screen-share", 3), c("call-logs", 3), c("qr-add", 3), c("public-profile", 3)],
-    [c("contacts", 3), c("phone-auth", 3), c("notifications", 3), c("themes", 3)],
+    [c("chat-lock", 4), c("view-once", 4), c("documents", 4)],
+    [c("search", 3), c("location", 3), c("link-previews", 3), c("vault", 3)],
+    [c("status", 3), c("screen-share", 3), c("chat-export", 3), c("call-logs", 3)],
+    [c("qr-add", 3), c("public-profile", 3), c("contacts", 3), c("phone-auth", 3)],
+    [c("notifications", 4), c("themes", 4), c("multilingual", 4)],
   ];
 
 /**
  * 6-column track, ≥ 810px. Every row sums to 6.
  *
- * The Pro-launched plan pairs `mesh` with `pro` in row 2 in that order — not
- * `pro, mesh` — because there is only one DOM order and `ROWS_BP1200` places
- * `mesh` first. Both cells span 3, so the row is unchanged otherwise.
+ * Keeps the exact same flattened DOM order as `ROWS_BP1200`.
  */
 const ROWS_BP810: GridPlan = PRO_LAUNCHED
   ? [
@@ -132,25 +131,28 @@ const ROWS_BP810: GridPlan = PRO_LAUNCHED
     [c("mesh", 3), c("pro", 3)],
     [c("ai", 3), c("anonymous", 3)],
     [c("arcade", 3), c("calls", 3)],
-    [c("messaging", 3), c("documents", 3)],
-    [c("view-once", 3), c("search", 3)],
-    [c("location", 3), c("link-previews", 3)],
-    [c("vault", 2), c("status", 2), c("screen-share", 2)],
-    [c("call-logs", 2), c("qr-add", 2), c("public-profile", 2)],
-    [c("contacts", 2), c("phone-auth", 2), c("notifications", 2)],
-    [c("themes", 6)],
+    [c("messaging", 3), c("chat-lock", 3)],
+    [c("view-once", 3), c("documents", 3)],
+    [c("search", 3), c("location", 3)],
+    [c("link-previews", 3), c("vault", 3)],
+    [c("status", 3), c("screen-share", 3)],
+    [c("chat-export", 2), c("call-logs", 2), c("qr-add", 2)],
+    [c("public-profile", 2), c("contacts", 2), c("phone-auth", 2)],
+    [c("notifications", 2), c("themes", 2), c("multilingual", 2)],
   ]
   : [
     [c("encryption", 6)],
     [c("mesh", 3), c("ai", 3)],
     [c("anonymous", 3), c("arcade", 3)],
     [c("calls", 3), c("messaging", 3)],
-    [c("documents", 3), c("view-once", 3)],
-    [c("search", 3), c("location", 3)],
-    [c("link-previews", 3), c("vault", 3)],
-    [c("status", 2), c("screen-share", 2), c("call-logs", 2)],
-    [c("qr-add", 2), c("public-profile", 2), c("contacts", 2)],
-    [c("phone-auth", 2), c("notifications", 2), c("themes", 2)],
+    [c("chat-lock", 3), c("view-once", 3)],
+    [c("documents", 3), c("search", 3)],
+    [c("location", 3), c("link-previews", 3)],
+    [c("vault", 3), c("status", 3)],
+    [c("screen-share", 3), c("chat-export", 3)],
+    [c("call-logs", 2), c("qr-add", 2), c("public-profile", 2)],
+    [c("contacts", 2), c("phone-auth", 2), c("notifications", 2)],
+    [c("themes", 3), c("multilingual", 3)],
   ];
 
 function flatten(plan: GridPlan): readonly PlannedCell[] {
@@ -296,7 +298,7 @@ const TIER_STYLES: Record<CellTier, TierStyle> = {
 
 function FeatureCell({ cell }: { cell: ResolvedCell }) {
   const { feature, wideSpan, midSpan } = cell;
-  const { id, name, description, Icon, proNote } = feature;
+  const { id, name, description, Icon, proNote, proBadge } = feature;
   const tier = tierFor(wideSpan);
   const style = TIER_STYLES[tier];
 
@@ -339,12 +341,12 @@ function FeatureCell({ cell }: { cell: ResolvedCell }) {
             <span className="sr-only">Requires GupShupGo </span>Pro
           </Pill>
         ) : null}
-        {/* Partly Pro-gated entries (today: statuses) surface their `proNote`
+        {/* Partly Pro-gated entries surface their `proNote` / `proBadge`
             as a pill, again only once Pro has launched. */}
         {PRO_LAUNCHED && proNote ? (
           <Pill tint="soft">
             <span className="sr-only">{proNote}</span>
-            <span aria-hidden="true">Pro for media</span>
+            <span aria-hidden="true">{proBadge ?? "Pro extras"}</span>
           </Pill>
         ) : null}
       </div>

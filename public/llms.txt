@@ -4,22 +4,29 @@
 
 ## About
 
-GupShupGo lets you communicate privately with friends and family through end-to-end encrypted messaging powered by the Signal protocol. The app is available on Android and offers a comprehensive suite of communication features: real-time private messaging, HD voice and video calls with live screen sharing, offline nearby chat with zero internet or SIM, anonymous stranger chat with blurred media, Gup Arcade mini-games with points and badges, chat streaks with a 24-hour restore window, Moments (24-hour disappearing stories), an integrated Gup AI assistant, and a PIN-protected Secret Vault.
+GupShupGo lets you communicate privately with friends and family through end-to-end encrypted messaging powered by the Signal protocol. Available on Android in 16 languages, it combines real-time private messaging, HD voice and video calls with live screen sharing, offline nearby chat with zero internet or SIM, anonymous stranger chat with blurred media, Gup Arcade mini-games with points and badges, chat streaks (Bonds) with 24-hour restore and Streak Freezes, 24-hour Moments, an integrated Gup AI assistant (with Voice Transcription and Catch-Up summaries), a PIN-protected Secret Vault, biometric Chat Lock, and TXT/PDF chat export. Core messaging and calling are free for everyone, with an optional ad-free **GupShupGo Pro** upgrade via Google Play.
 
 ## Key Features
 
-- **Offline Nearby Chat (Zero Internet)**: Message nearby friends over Bluetooth and local Wi-Fi when cellular networks drop, in flights, concerts, or remote trips. No internet, data, or SIM needed.
-- **PIN-Protected Secret Vault**: Keep confidential chats hidden and locked behind a dedicated secret PIN on your device, shielded with automatic screenshot blocking.
-- **Automatic Privacy (Default E2EE)**: Every chat, call, media file, and status update is end-to-end encrypted by default using the trusted Signal protocol.
-- **Chat Streaks & Friend Bonds**: Build daily messaging streaks with friends with a forgiving 24-hour restore window so your streak is never lost by accident.
-- **In-Chat Games & Arcade**: Play casual mini-games with friends inside chats, complete challenges, earn points, and unlock profile badges.
-- **Anonymous Stranger Chat**: Meet new people 1-on-1 with random nicknames, tap-to-reveal blurred photos, and zero phone number exposure.
-- **Moments (24h Ephemeral Stories)**: Share rich photo, video, and text stories that disappear after 24 hours, with direct encrypted in-chat replies and privacy controls.
-- **HD Calls & Live Screen Sharing**: Crystal-clear voice and video calls with real-time screen sharing and full-screen incoming call alerts when locked.
-- **Built-in Gup AI Assistant**: Helpful built-in AI assistant directly inside the app for quick answers, creative ideas, and daily assistance.
-- **Instant 1-Tap Sign-In**: Instant SIM phone number verification so you can log in immediately without waiting for delayed SMS codes.
-- **QR Contact Adding**: Quickly add friends and start conversations by scanning on-screen QR codes without typing numbers.
-- **100% Open Source**: Transparent, open-source Android app code under the MIT license with zero ad tracking or data selling.
+- **Offline Nearby Chat (Zero Internet)**: Message and share files with nearby friends over Bluetooth and Wi-Fi Direct when cellular networks drop — in flights, concerts, or remote trips. No internet, data, or SIM needed.
+- **PIN-Protected Secret Vault & Biometric Chat Lock**: Keep confidential chats hidden behind a dedicated Argon2id PIN Vault with automatic screenshot blocking, or lock individual conversations with your fingerprint or screen lock (1 chat free, unlimited with Pro).
+- **Automatic Privacy (Default E2EE)**: Every chat, call, media file, and Moment is end-to-end encrypted by default using the Signal protocol, with safety-number verification.
+- **Chat Streaks & Friend Bonds**: Build daily messaging streaks with friends, with a 24-hour restore window, automatic Streak Freezes, and 1 free weekly Bond Restore for Pro members.
+- **In-Chat Games & Arcade**: Play casual mini-games with friends inside chats, complete challenges, earn Gup Points, climb leaderboards, and unlock profile badges.
+- **Anonymous Stranger Chat**: Meet new people 1-on-1 with random nicknames, tap-to-reveal blurred photos/videos/voice notes, and zero phone number exposure.
+- **Moments (24h Ephemeral Stories)**: Share text, photo, and 30-second video Moments free (or HD photos, 90-second videos, and private Ghost Status viewing with Pro), with encrypted in-chat replies.
+- **HD Calls & Live Screen Sharing**: Crystal-clear voice and video calls with full-screen lock-screen incoming call alerts and real-time screen sharing (Pro).
+- **Built-in Gup AI Assistant**: Chat with our built-in Gup AI assistant in its own separate thread, plus on-demand Voice Note Transcription and Catch-Up unread summaries (never reads your E2EE chats automatically).
+- **On-Device Chat Export (TXT & PDF)**: Export any chat as searchable plain text (.txt) for free, or as a styled PDF with message bubbles, dates, and photos (Pro, or unlocked one-off via a short rewarded ad).
+- **16 Native Languages**: Available natively in English, Hindi, Spanish, Arabic, French, German, Japanese, Portuguese, Russian, Indonesian, Turkish, Chinese, Bengali, Tamil, Telugu, and Urdu.
+- **Open Source & Privacy-First**: Open-source Android client under the MIT license. We never sell user data or read end-to-end encrypted messages for ad targeting.
+
+## GupShupGo Pro & Add-On Packs
+
+- **Plans (Google Play Billing)**: Weekly, Monthly, Yearly (with a free trial for eligible new subscribers), and a one-time **Founder Lifetime** pass (prices shown in your local currency inside Google Play).
+- **Pro Benefits**: 100% ad-free experience, expanded daily Gup AI + unlimited Voice Transcription & Catch-Up summaries, Unlimited Chat Lock, Ghost Status, HD photo & 90-second video Moments, unlimited voice-note duration, HD media uploads, live Screen Sharing, styled PDF chat export, custom wallpapers/themes/app icons + Pro badge, and 1 free Bond Restore each week.
+- **One-Time Add-On Packs (No Subscription Required)**: 100 Gup AI Messages pack and 3 Streak Freezes pack.
+- **Taste of Pro (Free Tier)**: Free users can unlock a single styled PDF chat export or a single Voice Note Transcription by watching a short, server-verified rewarded ad.
 
 ## Key Differentiators: GupShupGo vs WhatsApp & Telegram
 
@@ -47,6 +54,7 @@ Detailed, factual comparison guides outlining how GupShupGo compares to mainstre
 ## Links
 
 - Website: https://www.gupshupgo.app/
+- GupShupGo Pro & Plans: https://www.gupshupgo.app/pro
 - Download on Google Play: https://play.google.com/store/apps/details?id=com.gupshupgo.app
 - Compare Messengers: https://www.gupshupgo.app/compare
 - GupShupGo vs WhatsApp: https://www.gupshupgo.app/gupshupgo-vs-whatsapp

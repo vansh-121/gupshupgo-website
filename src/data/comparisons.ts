@@ -9,10 +9,8 @@ import { PACKAGE_NAME, SITE_URL } from '@/config/app';
  * Every GupShupGo claim here is already part of App_Feature_Set — offline
  * Bluetooth / Wi-Fi Direct mesh chat with no internet, Signal-protocol
  * end-to-end encryption on by default for chats, media, calls and status,
- * anonymous stranger chat, a PIN-protected Vault, and a built-in Gup AI
- * assistant. No GupShupGo Pro claim appears here: the app's `pro_enabled`
- * flag is off (`PRO_LAUNCHED`), so the site says nothing about tiers or
- * pricing, and GupShupGo's price is simply "Free".
+ * anonymous stranger chat, a PIN-protected Vault, biometric Chat Lock, a
+ * built-in Gup AI assistant, and optional GupShupGo Pro via Google Play.
  *
  * Competitor claims are deliberately conservative, current, and
  * non-disparaging. They are summarised below so a reviewer can check them in
@@ -37,7 +35,7 @@ import { PACKAGE_NAME, SITE_URL } from '@/config/app';
  */
 
 /** Stated review date for every competitor claim on the comparison pages. */
-export const COMPARISONS_LAST_UPDATED = 'October 14, 2026';
+export const COMPARISONS_LAST_UPDATED = 'December 9, 2026';
 
 /** The Play Store listing, built from the package name (not the CTA constant). */
 const PLAY_LISTING_URL = `https://play.google.com/store/apps/details?id=${PACKAGE_NAME}`;
@@ -323,7 +321,7 @@ const WHATSAPP: Comparison = {
     },
     {
       label: 'Price',
-      gupshupgo: 'Free',
+      gupshupgo: 'Free (optional GupShupGo Pro)',
       competitor: 'Free',
     },
     {
@@ -498,7 +496,7 @@ const TELEGRAM: Comparison = {
     },
     {
       label: 'Price',
-      gupshupgo: 'Free',
+      gupshupgo: 'Free (optional GupShupGo Pro)',
       competitor: 'Free (optional Telegram Premium)',
     },
     {
@@ -532,7 +530,7 @@ const TELEGRAM: Comparison = {
     },
     {
       q: 'Is Telegram free?',
-      a: 'Telegram is free, with an optional paid Telegram Premium subscription. GupShupGo is free to download and use on Android.',
+      a: 'Telegram is free, with an optional paid Telegram Premium subscription. GupShupGo is also free to download and use on Android, with an optional GupShupGo Pro upgrade (Weekly, Monthly, Yearly, or Founder Lifetime) for ad-free messaging and expanded features.',
     },
   ],
   keywords: [
@@ -600,7 +598,7 @@ export const COMPARE_HIGHLIGHTS: readonly HighlightRow[] = [
   },
   {
     label: 'Price',
-    gupshupgo: 'Free',
+    gupshupgo: 'Free (+ Pro)',
     whatsapp: 'Free',
     telegram: 'Free (+ Premium)',
   },

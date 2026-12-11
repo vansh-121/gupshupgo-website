@@ -22,16 +22,8 @@ export const SUPPORT_EMAIL = 'support@gupshupgo.app';
 /**
  * Single build-time gate for every GupShupGo Pro surface on this site.
  *
- * This mirrors the Android app's `pro_enabled` Remote Config flag, which is
- * currently **false**: the Pro UI is hidden in the app and nothing is
- * purchasable while Google Play merchant approval is still outstanding. A site
- * that advertises Pro while the app cannot sell it makes an unfulfillable
- * claim, so every Pro claim here is gated on this constant.
- *
- * It must stay `false` until Play merchant approval lands and `pro_enabled` is
- * flipped to `true` in Remote Config. Flipping this one constant to `true`
- * restores every Pro surface on the site — the Pro section, the Pro feature
- * entry and its nav link, the Pro badges, and the Pro FAQ answers — because all
- * of that content is still present in the codebase, only gated.
+ * Mirrors the Android app's `pro_enabled` Remote Config flag. When `true`,
+ * every Pro surface on the site — the Pro section, the Pro feature card and
+ * its nav link, the Pro badges, and the Pro FAQ answers — is rendered.
  */
-export const PRO_LAUNCHED = false;
+export const PRO_LAUNCHED = true;

@@ -39,12 +39,12 @@ export default function PrivacyPolicy() {
           Privacy Policy
         </h1>
 
-        <p className="mb-48px text-14 leading-140 text-ink-secondary">Last Updated: October 14, 2026</p>
+        <p className="mb-48px text-14 leading-140 text-ink-secondary">Last Updated: December 9, 2026</p>
 
         <div className="space-y-40px text-16 leading-140 text-ink-secondary">
           <Section title="1. Introduction">
             <p>
-              GupShupGo ("we", "our", or "us") is an open-source, production-ready Flutter communication application. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use the GupShupGo mobile application ("App").
+              GupShupGo ("we", "our", or "us") is an open-source Flutter communication application for Android. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use the GupShupGo mobile application ("App") and website.
             </p>
             <p>
               By using GupShupGo, you agree to the terms outlined in this Privacy Policy. If you do not agree, please discontinue use of the App.
@@ -54,24 +54,27 @@ export default function PrivacyPolicy() {
           <Section title="2. Information We Collect">
             <h3 className="mb-8px mt-16px text-19 font-medium leading-130 text-ink-high">2.1 Information You Provide</h3>
             <ul className="list-disc space-y-4px pl-20px">
-              <li><strong className="font-medium text-ink-high">Phone Number:</strong> Used for OTP-based authentication via Firebase.</li>
-              <li><strong className="font-medium text-ink-high">Display Name & Profile Photo:</strong> Shown to other users within the app.</li>
-              <li><strong className="font-medium text-ink-high">Messages:</strong> Text messages and media you send to other users.</li>
-              <li><strong className="font-medium text-ink-high">Status Updates:</strong> Text, images, or videos you post as statuses.</li>
+              <li><strong className="font-medium text-ink-high">Phone Number:</strong> Used for OTP or carrier-verified authentication via Firebase.</li>
+              <li><strong className="font-medium text-ink-high">Display Name &amp; Profile Photo:</strong> Shown to other users within the app (and on your optional public profile link if you share it).</li>
+              <li><strong className="font-medium text-ink-high">Messages &amp; Media:</strong> Text messages, voice notes, photos, videos, and files are end-to-end encrypted on your device using the Signal protocol before transmission.</li>
+              <li><strong className="font-medium text-ink-high">Moments (Status Updates):</strong> Text, images, or videos you post as 24-hour Moments.</li>
+              <li><strong className="font-medium text-ink-high">Optional Gup AI Prompts:</strong> Messages you send directly in the separate Gup AI thread, or specific voice notes / chat excerpts you explicitly choose to transcribe or summarise after granting in-app AI consent. Your end-to-end encrypted conversations are never read by Gup AI automatically.</li>
             </ul>
 
             <h3 className="mb-8px mt-16px text-19 font-medium leading-130 text-ink-high">2.2 Information Collected Automatically</h3>
             <ul className="list-disc space-y-4px pl-20px">
               <li><strong className="font-medium text-ink-high">Device Token (FCM):</strong> Used to deliver push notifications for incoming calls and messages.</li>
-              <li><strong className="font-medium text-ink-high">Online/Offline Status:</strong> Updated in real-time to allow other users to see your availability.</li>
+              <li><strong className="font-medium text-ink-high">Online/Offline Status:</strong> Updated in real-time to allow other users to see your availability (subject to your privacy settings).</li>
               <li><strong className="font-medium text-ink-high">Call Logs:</strong> Type of call, duration, timestamp, and call status are stored per user.</li>
-              <li><strong className="font-medium text-ink-high">Read Receipts:</strong> Message delivery and read timestamps are stored to display seen/delivered indicators.</li>
+              <li><strong className="font-medium text-ink-high">Read Receipts:</strong> Message delivery and read timestamps are stored to display seen/delivered indicators (configurable in Settings).</li>
+              <li><strong className="font-medium text-ink-high">Subscription &amp; Purchase Verification Records:</strong> When you purchase GupShupGo Pro (Weekly, Monthly, Yearly, or Founder Lifetime) or optional one-time add-on packs via Google Play Billing, we store your entitlement status, product ID, expiry/renewal state, and a cryptographic hash of your Google Play purchase token to verify purchases, sync renewals or refunds, and prevent duplicate redemptions. We never see or store your credit card, UPI, or bank details — Google Play processes all payments.</li>
+              <li><strong className="font-medium text-ink-high">Advertising &amp; Consent Signals (Free Tier):</strong> On the free tier, Google AdMob may collect device identifiers and ad interaction data in accordance with your regional consent choices managed through Google's User Messaging Platform (UMP). GupShupGo Pro removes all ads across the app.</li>
             </ul>
 
-            <h3 className="mb-8px mt-16px text-19 font-medium leading-130 text-ink-high">2.3 Media & Files</h3>
+            <h3 className="mb-8px mt-16px text-19 font-medium leading-130 text-ink-high">2.3 Media &amp; Files</h3>
             <ul className="list-disc space-y-4px pl-20px">
-              <li>Images, videos, and files you share in chats are uploaded to Firebase Storage and linked within Firestore messages.</li>
-              <li>Status media is stored in Firebase Storage and automatically expires after 24 hours.</li>
+              <li>Encrypted images, videos, voice notes, and files you share in chats are uploaded to Firebase Storage and linked within Firestore messages.</li>
+              <li>Moments media is stored in Firebase Storage and automatically expires after 24 hours.</li>
             </ul>
 
             <h3 className="mb-8px mt-16px text-19 font-medium leading-130 text-ink-high">2.4 Guest Login</h3>
@@ -80,43 +83,49 @@ export default function PrivacyPolicy() {
 
           <Section title="3. How We Use Your Information">
             <ul className="list-disc space-y-4px pl-20px">
-              <li>Authenticate your identity and maintain your session.</li>
-              <li>Deliver messages, calls, and notifications to you and recipients.</li>
-              <li>Display your profile, online status, and statuses to other users.</li>
-              <li>Maintain call log history for your reference.</li>
-              <li>Enable real-time communication features via Agora RTC Engine.</li>
-              <li>Provide technical support and resolve issues.</li>
+              <li>Authenticate your identity and maintain your active device sessions.</li>
+              <li>Deliver encrypted messages, calls, Moments, and push notifications to you and your recipients.</li>
+              <li>Display your profile, online presence, Gup Arcade stats, and Moments according to your privacy settings.</li>
+              <li>Enable real-time audio/video communication and screen sharing via Agora RTC Engine.</li>
+              <li>Process optional Gup AI queries, voice-note transcriptions, and Catch-Up summaries only when you explicitly invoke them.</li>
+              <li>Verify and maintain GupShupGo Pro subscriptions, Founder Lifetime passes, add-on credit packs, and server-verified rewarded-ad unlocks.</li>
+              <li>Display ads on the free tier (respecting your UMP privacy consent) so core messaging stays free for everyone.</li>
+              <li>Provide technical support and resolve billing or delivery issues.</li>
             </ul>
-            <p className="mt-12px">We do <strong className="font-medium text-ink-high">NOT</strong> use your data for advertising, analytics profiling, or sell it to any third parties.</p>
+            <p className="mt-12px">We <strong className="font-medium text-ink-high">NEVER</strong> sell your personal data, and we <strong className="font-medium text-ink-high">NEVER</strong> read your end-to-end encrypted messages, contacts, or Vault contents for advertising or profiling.</p>
           </Section>
 
           <Section title="4. Third-Party Services">
             <p>GupShupGo integrates the following third-party services:</p>
             <ul className="mt-8px list-disc space-y-4px pl-20px">
-              <li><strong className="font-medium text-ink-high">Firebase (Google LLC)</strong> — Auth, Firestore, Storage, Cloud Messaging</li>
-              <li><strong className="font-medium text-ink-high">Agora.io</strong> — Real-time audio/video transmission</li>
+              <li><strong className="font-medium text-ink-high">Firebase (Google LLC)</strong> — Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging (FCM), Remote Config, Crashlytics, and Performance Monitoring.</li>
+              <li><strong className="font-medium text-ink-high">Google Play Billing (Google LLC)</strong> — Payment processing, subscription management, free trials, and refund handling for GupShupGo Pro and add-on packs.</li>
+              <li><strong className="font-medium text-ink-high">Google AdMob &amp; UMP Consent (Google LLC)</strong> — Banner, native, interstitial, and optional rewarded ads on the free tier, governed by your regional privacy consent preferences. Disabled automatically for GupShupGo Pro members.</li>
+              <li><strong className="font-medium text-ink-high">Agora.io</strong> — Encrypted real-time audio, video, and screen-sharing transmission.</li>
+              <li><strong className="font-medium text-ink-high">AI Processing Providers</strong> — Used strictly to fulfil explicit Gup AI requests (separate AI thread, Voice Transcription, or Catch-Up summaries) after you grant in-app consent.</li>
               <li>
                 <strong className="font-medium text-ink-high">Abacus Counter API</strong> — Aggregate view counters for public blog articles on our website. Requests transmit the article slug to update public view counts without cookies, personal identifiers, or HTTP referrers. Visitors with browser <code className="text-12 font-mono">Do Not Track</code> (DNT) or <code className="text-12 font-mono">Global Privacy Control</code> (GPC) enabled bypass all external requests and use local offline caching.
               </li>
             </ul>
-            <p className="mt-8px">By using GupShupGo, you also agree to the policies of these services.</p>
+            <p className="mt-8px">By using GupShupGo, you also agree to the policies of these services where applicable.</p>
           </Section>
 
           <Section title="5. Data Storage & Retention">
             <ul className="list-disc space-y-4px pl-20px">
-              <li>All data is stored on Firebase infrastructure (Google Cloud).</li>
-              <li>Messages and call logs are retained until you delete them or your account is deleted.</li>
-              <li>Status updates are automatically deleted after 24 hours.</li>
+              <li>Cloud data is stored on Firebase infrastructure (Google Cloud). Local chat caches, Vault encryption keys, and Chat Lock preferences stay on your device.</li>
+              <li>Messages and call logs are retained until you delete them or delete your account.</li>
+              <li>Moments (status updates) are automatically deleted after 24 hours.</li>
+              <li>Billing verification token links are removed when your account is deleted; minimal server-side audit records may be retained briefly for fraud prevention and dispute handling.</li>
               <li>Guest accounts may be deleted after prolonged inactivity.</li>
             </ul>
           </Section>
 
           <Section title="6. Data Security">
             <ul className="list-disc space-y-4px pl-20px">
-              <li>Firestore security rules restrict data access to authenticated users.</li>
-              <li>Firebase Storage rules restrict file access to intended sender and recipient.</li>
-              <li>All data in transit is protected by TLS/HTTPS encryption.</li>
-              <li>Agora RTC channels use encrypted audio/video streams.</li>
+              <li>End-to-end encryption using the Signal protocol protects private chats, media, and calls by default.</li>
+              <li>The PIN-protected Vault uses Argon2id key derivation locally on your device; Chat Lock uses your device's biometric or screen-lock hardware.</li>
+              <li>Firestore and Firebase Storage security rules restrict data access to authenticated owners and intended recipients, and lock subscription and credit counters server-side.</li>
+              <li>All data in transit is protected by TLS/HTTPS encryption; Agora RTC channels use encrypted audio/video streams.</li>
             </ul>
             <p className="mt-8px">Despite these measures, no system is 100% secure. Use the App at your own risk.</p>
           </Section>
@@ -140,13 +149,15 @@ export default function PrivacyPolicy() {
                 </thead>
                 <tbody className="divide-y divide-hairline-divider">
                   {[
-                    ["Camera", "Video calls and capturing status media"],
-                    ["Microphone", "Voice/audio calls"],
-                    ["Storage", "Selecting and saving media files"],
-                    ["Notifications", "Incoming call and message notifications"],
-                    ["Foreground Service", "Handling calls while app is in background"],
-                    ["Internet", "Connect to Firebase and Agora servers"],
-                    ["Wake Lock", "Keep device active during active calls"],
+                    ["Camera", "Video calls, QR contact scanning, and capturing Moments media"],
+                    ["Microphone", "Voice/video calls and voice messages"],
+                    ["Storage / Photos", "Selecting, saving, and exporting media files and chat backups"],
+                    ["Bluetooth & Nearby Devices", "Discovering and messaging nearby peers in Offline Mesh Chat"],
+                    ["Location (Optional)", "Sharing a location pin in chat when you explicitly choose to send one"],
+                    ["Biometrics (Optional)", "Unlocking the Secret Vault and locked chats with your fingerprint or face"],
+                    ["Notifications & Full-Screen Intent", "Incoming message alerts and lock-screen incoming call screens"],
+                    ["Foreground Service & Wake Lock", "Keeping active voice/video calls and screen sharing reliable in the background"],
+                    ["Internet", "Connecting to Firebase, Agora, Google Play Billing, and optional Gup AI"],
                   ].map(([perm, purpose]) => (
                     <tr key={perm}>
                       <td className="px-16px py-8px font-medium text-ink-high">{perm}</td>

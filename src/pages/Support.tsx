@@ -5,6 +5,7 @@ import {
   HelpCircle,
   Mail,
   BookOpen,
+  Crown,
   Radio,
   Lock,
   Video,
@@ -39,9 +40,16 @@ const HELP_CARDS: HelpLink[] = [
   {
     Icon: HelpCircle,
     title: "Frequently Asked Questions",
-    body: "Fast answers on encryption, the Vault, calls, offline chat, and account data.",
+    body: "Fast answers on GupShupGo Pro, encryption, the Vault, Gup AI, calls, offline chat, and account data.",
     to: "/faq",
     cta: "Browse FAQ",
+  },
+  {
+    Icon: Crown,
+    title: "GupShupGo Pro & billing",
+    body: "Compare Free vs Pro, see Weekly, Monthly, Yearly, and Founder Lifetime plans, or check subscription terms.",
+    to: "/pro",
+    cta: "View Pro plans",
   },
   {
     Icon: Radio,
@@ -189,6 +197,12 @@ export default function Support() {
               <p className="mt-4px text-14 leading-140 text-ink-secondary">
                 Make sure Bluetooth and Local Wi-Fi are switched on for both phones, and that both
                 have Off-Grid Mesh Chat discovery enabled. Devices need to be within range.
+              </p>
+            </div>
+            <div className="rounded-8 bg-layer-1 p-16px shadow-hairline-12">
+              <p className="text-15 font-medium leading-140 text-ink-high">My GupShupGo Pro purchase or add-on pack isn't showing up</p>
+              <p className="mt-4px text-14 leading-140 text-ink-secondary">
+                Open the Pro screen inside the app and tap <strong className="font-medium text-ink-high">Restore Purchases</strong> while signed in with the same Google Play account. If you paid via UPI or a delayed payment method, credits activate automatically as soon as Google Play confirms payment. To manage or cancel recurring plans, visit Google Play → Payments &amp; subscriptions.
               </p>
             </div>
             <div className="rounded-8 bg-layer-1 p-16px shadow-hairline-12">

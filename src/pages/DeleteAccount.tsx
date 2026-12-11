@@ -49,7 +49,7 @@ export default function DeleteAccount() {
           </h1>
 
         </div>
-        <p className="mb-48px text-14 leading-140 text-ink-secondary">Last Updated: December 1, 2026</p>
+        <p className="mb-48px text-14 leading-140 text-ink-secondary">Last Updated: December 9, 2026</p>
 
         {/* Warning Banner — status-error tint carries the boundary, no `border` (Req 4.3). */}
         <div className="mb-48px flex items-start gap-12px rounded-8 bg-status-error/10 p-20px">
@@ -135,6 +135,7 @@ export default function DeleteAccount() {
               <li><strong className="font-medium text-ink-high">Contacts list:</strong> Your in-app contacts and any linked contact data.</li>
               <li><strong className="font-medium text-ink-high">Push notification token (FCM):</strong> Removed immediately upon deletion.</li>
               <li><strong className="font-medium text-ink-high">Online/offline status:</strong> Your presence data is removed from our systems.</li>
+              <li><strong className="font-medium text-ink-high">Subscription &amp; add-on balances:</strong> Your account's linked Google Play billing token record, Gup Points, Gup AI message packs, and Streak Freeze balances are deleted.</li>
               <li><strong className="font-medium text-ink-high">Firebase Authentication record:</strong> Your authentication entry is deleted from Firebase.</li>
             </ul>
           </Section>
@@ -170,6 +171,7 @@ export default function DeleteAccount() {
               <li>Your profile, messages, and media will no longer be visible to other users.</li>
               <li>Your phone number will be <strong className="font-medium text-ink-high">disassociated</strong> from GupShupGo and can be used to create a new account in the future.</li>
               <li>Any open group chats you were part of will show your name as <strong className="font-medium text-ink-high">"Deleted User"</strong>.</li>
+              <li><strong className="font-medium text-ink-high">Active GupShupGo Pro subscriptions:</strong> Deleting your GupShupGo account does not automatically cancel a recurring Google Play subscription — cancel it in Google Play → Payments &amp; subscriptions before or after deleting your account.</li>
               <li>You will <strong className="font-medium text-ink-high">not receive</strong> a data export before deletion unless you request one separately (see below).</li>
             </ul>
           </Section>

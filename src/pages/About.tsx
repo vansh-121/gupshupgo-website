@@ -33,7 +33,7 @@ const PRINCIPLES = [
   {
     Icon: Lock,
     title: "Your data stays yours",
-    body: "We don't build an advertising profile from your contacts or sell your conversations. A PIN-protected Vault keeps sensitive chats sealed on your device.",
+    body: "We never read your encrypted messages or sell your data. A PIN-protected Vault and biometric Chat Lock keep sensitive chats sealed on your device.",
   },
   {
     Icon: Radio,
@@ -116,11 +116,13 @@ export default function About() {
               What you get today
             </h2>
             <ul className="list-disc space-y-8px pl-20px">
-              <li>End-to-end encrypted messaging with text, photos, videos, voice notes, and files.</li>
-              <li>HD voice and video calls with screen sharing, encrypted end to end.</li>
-              <li>Offline nearby chat over Bluetooth and Wi-Fi Direct — no internet required.</li>
-              <li>Anonymous chat to meet new people without revealing your identity.</li>
-              <li>A PIN-protected Vault, view-once media, and chat bonds that make connecting fun.</li>
+              <li>End-to-end encrypted messaging with text, photos, videos, voice notes, files, and on-device TXT/PDF chat export.</li>
+              <li>HD voice and video calls with live screen sharing and lock-screen incoming calls, encrypted end to end.</li>
+              <li>Offline nearby chat over Bluetooth and Wi-Fi Direct — no internet, data, or SIM required.</li>
+              <li>Built-in Gup AI assistant in a separate thread, plus on-demand Voice Transcription and Catch-Up summaries.</li>
+              <li>PIN-protected Secret Vault, biometric Chat Lock, Ghost Status, view-once media, and 24-hour Moments.</li>
+              <li>Anonymous 1-on-1 chat, Gup Arcade mini-games, daily chat Bonds with Streak Freezes, and 16 native languages.</li>
+              <li>Free to use for everyone, with an optional ad-free GupShupGo Pro upgrade (Weekly, Monthly, Yearly, or Founder Lifetime) and one-time add-on packs via Google Play.</li>
             </ul>
             <p className="mt-16px">
               For a full breakdown of every feature, see the{" "}

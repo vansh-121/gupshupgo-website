@@ -63,10 +63,10 @@ function normalisedText(element: Element | null): string {
 }
 
 describe("landing page feature coverage", () => {
-  it("keeps the feature module at the 23 verified capabilities", () => {
-    // The full registry must stay intact for when PRO_LAUNCHED flips.
-    expect(FEATURES).toHaveLength(23);
-    expect(new Set(FEATURES.map((feature) => feature.name)).size).toBe(23);
+  it("keeps the feature module at the 26 verified capabilities", () => {
+    // The full registry must stay intact across PRO_LAUNCHED toggles.
+    expect(FEATURES).toHaveLength(26);
+    expect(new Set(FEATURES.map((feature) => feature.name)).size).toBe(26);
   });
 
   it("renders every visible feature name on the landing page", async () => {

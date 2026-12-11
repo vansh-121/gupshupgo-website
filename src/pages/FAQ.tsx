@@ -25,15 +25,36 @@ const FAQ_GROUPS: { group: string; items: FaqItem[] }[] = [
     items: [
       {
         q: "Is GupShupGo free to use?",
-        a: "Yes. GupShupGo is free to download and use, including messaging, HD voice and video calls, offline nearby chat, and anonymous chat. There is nothing you need to pay to start chatting.",
+        a: "Yes. GupShupGo is free to download and use, including end-to-end encrypted messaging, HD voice and video calls, offline nearby chat, anonymous chat, Gup Arcade, text, photo, and 30-second video Moments, 1 locked chat, plain-text chat export, and daily Gup AI messages. Optional GupShupGo Pro removes all ads and unlocks power-user features.",
       },
       {
-        q: "Which platforms is GupShupGo available on?",
-        a: "GupShupGo is available on Android, downloadable from Google Play. Sign in with your phone number to get started.",
+        q: "Which platforms and languages is GupShupGo available on?",
+        a: "GupShupGo is available on Android via Google Play and ships natively in 16 languages — including English, Hindi, Spanish, Arabic, French, German, Japanese, Portuguese, Russian, Indonesian, Turkish, Chinese, Bengali, Tamil, Telugu, and Urdu.",
       },
       {
         q: "Do I need a phone number to use GupShupGo?",
-        a: "Yes, a phone number is used once for sign-in verification. It is never exposed in anonymous chats or shared with other users, so you can meet new people without revealing it.",
+        a: "Yes, a phone number is used once for sign-in verification. It is never exposed in anonymous chats or shared with strangers, so you can meet new people without revealing it.",
+      },
+    ],
+  },
+  {
+    group: "GupShupGo Pro, billing & ads",
+    items: [
+      {
+        q: "What does GupShupGo Pro include?",
+        a: "GupShupGo Pro removes every ad across the app and unlocks expanded daily Gup AI, unlimited Voice Transcription and Catch-Up summaries, Unlimited Chat Lock, Ghost Status (private Moments viewing), HD photo and 90-second video Moments, unlimited voice-note duration, HD media uploads, Screen Sharing during calls, styled PDF chat export, custom wallpapers, themes, and app icons, a Pro badge, and 1 free Bond Restore every week.",
+      },
+      {
+        q: "What plans and one-time packs are available?",
+        a: "Choose Weekly, Monthly, Yearly (with a free trial for eligible new subscribers), or a one-time Founder Lifetime pass — all billed securely through Google Play with localized pricing in your currency. You can also buy one-time add-on packs inside the app without subscribing, including 100 Gup AI Messages and 3 Streak Freezes.",
+      },
+      {
+        q: "Can free users try Pro features like PDF Export or Voice Transcription?",
+        a: "Yes. Even on the free tier, you can unlock a single styled PDF chat export or a single Voice Note Transcription by watching a short, server-verified rewarded ad right from the chat menu — no subscription required.",
+      },
+      {
+        q: "How do I manage, cancel, or restore my Pro subscription?",
+        a: "All recurring plans are managed through Google Play → Payments & subscriptions, where you can switch plans or cancel any time before renewal. If you reinstall or switch Android phones, sign in with the same Google Play account and tap Restore Purchases on the Pro screen.",
       },
     ],
   },
@@ -46,11 +67,11 @@ const FAQ_GROUPS: { group: string; items: FaqItem[] }[] = [
       },
       {
         q: "Can GupShupGo read my messages or see my contacts?",
-        a: "No. Messages are end-to-end encrypted, so we cannot read them, and GupShupGo does not build an advertising profile from your contacts or message metadata.",
+        a: "No. Messages are end-to-end encrypted, so we cannot read them, and we never read your chats, Vault, or contacts for advertising or profiling. Gup AI only processes prompts or voice notes you explicitly choose to send to it.",
       },
       {
-        q: "What is the Vault and how does it protect my chats?",
-        a: "The Vault is a PIN-protected, encrypted store on your device. You move chosen chats and media into it, and they stay locked behind your PIN (or an optional fingerprint) using Argon2id key derivation. Because it is zero-knowledge, no one — including us — can recover it without your PIN.",
+        q: "What is the difference between the Vault and Chat Lock?",
+        a: "The Vault is a zero-knowledge, PIN-protected encrypted store (Argon2id) on your device that hides chosen chats and media behind its own separate PIN. Biometric Chat Lock locks individual conversations behind your phone's fingerprint or screen lock with configurable auto-relock timing (1 chat free, unlimited with Pro).",
       },
       {
         q: "What happens if I forget my Vault PIN?",
@@ -58,16 +79,20 @@ const FAQ_GROUPS: { group: string; items: FaqItem[] }[] = [
       },
       {
         q: "Is GupShupGo safe for anonymous chat?",
-        a: "Yes. Anonymous chat matches you with a pseudonym and never exposes your phone number or real profile. Sessions are ephemeral and clear the moment either person ends the chat, and you can send a friend request only if you both choose to keep talking.",
+        a: "Yes. Anonymous chat matches you with a pseudonym and never exposes your phone number or real profile. Photos, videos, and voice notes stay blurred until you tap to reveal them, sessions clear when either person leaves, and you can add each other as friends only if you both agree.",
       },
     ],
   },
   {
-    group: "Messaging & calls",
+    group: "Messaging, AI & calls",
     items: [
       {
         q: "Can I text without internet or a cell signal?",
-        a: "Yes. GupShupGo's offline nearby chat works with no internet or cellular service by relaying messages directly between phones over Bluetooth and Wi-Fi Direct — ideal for festivals, stadiums, travel, and outages.",
+        a: "Yes. GupShupGo's offline nearby chat works with no internet or cellular service by relaying messages and files directly between phones over Bluetooth and Wi-Fi Direct — ideal for festivals, stadiums, travel, and outages.",
+      },
+      {
+        q: "How does Gup AI work?",
+        a: "Gup AI is our built-in assistant that lives in its own separate thread for quick answers, drafting, and everyday help, plus on-demand Voice Note Transcription and Catch-Up summaries for long unread threads. Free users get a daily message allowance (with optional rewarded-ad top-ups and 100-message packs); Pro expands daily limits and unlocks unlimited Voice Transcription and Catch-Up.",
       },
       {
         q: "How clear are video calls on a slow connection?",
@@ -78,8 +103,8 @@ const FAQ_GROUPS: { group: string; items: FaqItem[] }[] = [
         a: "Yes. Incoming calls ring with a full-screen receiver even when GupShupGo is in the background or has been closed, thanks to native lock-screen call integration.",
       },
       {
-        q: "Does GupShupGo support group video calls?",
-        a: "GupShupGo focuses on high-quality one-to-one HD voice and video calls with screen sharing. For group conversations, chat and messages work as expected.",
+        q: "Can I export my chat history?",
+        a: "Yes. Plain-text (.txt) chat export is free for every user right from the chat menu. Styled PDF exports with message bubbles, dates, and photos are included with Pro, or unlocked one-off by watching a short ad.",
       },
     ],
   },
@@ -88,11 +113,11 @@ const FAQ_GROUPS: { group: string; items: FaqItem[] }[] = [
     items: [
       {
         q: "How do I delete my account and data?",
-        a: "You can request permanent deletion from our Delete Account page. Send the request using the on-page steps and it is processed within 7 business days, or 14 business days for a data export.",
+        a: "You can delete your account instantly inside the app under Settings → Delete account, or submit an email request via our Delete Account page (processed within 7 business days). Remember to cancel any active recurring Google Play subscription separately in Google Play.",
       },
       {
         q: "Can I export my data before deleting?",
-        a: "Yes. Email us with the subject 'Data Export Request — GupShupGo' and we provide a copy of your personal data before deletion.",
+        a: "Yes. You can export individual chats directly inside the app as .txt or PDF, or email us with the subject 'Data Export Request — GupShupGo' to receive a copy of your account data within 14 business days.",
       },
       {
         q: "How do I add a contact?",
