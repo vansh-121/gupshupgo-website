@@ -321,7 +321,7 @@ export default function ProPage() {
                           <div className="text-14 font-medium leading-130 text-ink-high">
                             {feature.name}
                           </div>
-                          <div className="mt-4px text-12 leading-135 text-ink-secondary">
+                          <div className="mt-4px text-12 leading-140 text-ink-secondary">
                             {feature.desc}
                           </div>
                         </div>
@@ -358,7 +358,7 @@ export default function ProPage() {
               >
                 Encryption is Never Compromised for Free Users
               </h2>
-              <p className="mt-16px text-16 leading-145 text-ink-secondary">
+              <p className="mt-16px text-16 leading-140 text-ink-secondary">
                 Paying for GupShupGo Pro removes ads and unlocks productivity, AI, and media
                 superpowers. It does not buy “better” encryption — both tiers run on the exact same
                 Signal-protocol privacy foundation.
@@ -416,7 +416,7 @@ export default function ProPage() {
             >
               GupShupGo Pro &amp; Billing FAQ
             </h2>
-            <p className="mt-16px text-16 leading-145 text-ink-secondary">
+            <p className="mt-16px text-16 leading-140 text-ink-secondary">
               Everything you need to know about plans, free trials, Founder Lifetime, add-on packs,
               and Google Play Billing.
             </p>
@@ -426,7 +426,7 @@ export default function ProPage() {
             {PRO_PAGE_FAQ.map(({ question, answer }, idx) => (
               <details key={question} open={idx === 0} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-16px py-20px text-left [&::-webkit-details-marker]:hidden">
-                  <span className="text-16 font-medium leading-135 text-ink-high bp810:text-18">
+                  <span className="text-16 font-medium leading-130 text-ink-high bp810:text-19">
                     {question}
                   </span>
                   <span
@@ -436,7 +436,7 @@ export default function ProPage() {
                     <Plus className="h-3.5 w-3.5" />
                   </span>
                 </summary>
-                <div className="pb-20px pr-36px text-14 leading-145 text-ink-secondary bp810:text-15">
+                <div className="pb-20px pr-36px text-14 leading-140 text-ink-secondary bp810:text-16">
                   {answer}
                 </div>
               </details>

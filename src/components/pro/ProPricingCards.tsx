@@ -35,11 +35,11 @@ export interface ProPricingCardsProps {
 }
 
 /**
- * Side-by-side Free vs. GupShupGo Pro cards + One-Time Add-On Packs strip.
+ * Side-by-side Free vs. GupShupGo Pro cards + Pro Plan Options + Add-On Packs.
  *
- * Modeled on the Locksy Pro pricing layout while using GupShupGo's Nova token
- * layer (`bg-layer-*`, `shadow-hairline-12`, `bg-brand`, `text-ink-*`) so it
- * looks cohesive in both light and dark themes.
+ * Every checklist row `i` on the Free card pairs head-to-head with row `i` on
+ * the Pro card (Free limits & Pro-only unlocks first, shared core when expanded)
+ * and uses strictly valid Nova spacing/typography tokens from tailwind.config.ts.
  */
 export default function ProPricingCards({
   onProPage = false,
@@ -57,7 +57,7 @@ export default function ProPricingCards({
 
   return (
     <div className={cn("mx-auto w-full max-w-[1040px]", className)}>
-      {/* Side-by-side Free vs Pro cards */}
+      {/* Side-by-side Free vs Pro cards — strictly parallel head-to-head layout */}
       <div className="grid items-stretch gap-20px bp810:grid-cols-2">
         {/* Free card */}
         <div
@@ -76,7 +76,7 @@ export default function ProPricingCards({
             <span className="text-h2-xs font-medium text-ink-high bp480:text-h2-sm">Free</span>
             <span className="text-14 leading-140 text-ink-secondary">forever</span>
           </p>
-          <p className="mt-8px text-14 leading-140 text-ink-secondary">
+          <p className="mt-8px text-14 leading-140 text-ink-secondary bp810:min-h-[40px]">
             Full Signal-protocol encryption, HD calls, offline Bluetooth mesh, and the Vault — no
             card required.
           </p>
@@ -84,7 +84,7 @@ export default function ProPricingCards({
           <div className="mt-24px">
             <DownloadButton
               variant="header"
-              className="min-h-[48px] w-full justify-center bg-layer-2 px-20px text-16 text-ink-high shadow-hairline-12 hover:bg-layer-3"
+              className="h-12 w-full justify-center bg-layer-2 px-20px text-16 text-ink-high shadow-hairline-12 hover:bg-layer-3 dark:bg-layer-2 dark:text-ink-high dark:hover:bg-layer-3 sm:w-full"
             >
               Download Free on Google Play
             </DownloadButton>
@@ -147,36 +147,16 @@ export default function ProPricingCards({
             <span className="text-h2-xs font-medium text-ink-high bp480:text-h2-sm">Go Pro</span>
             <span className="text-14 leading-140 text-ink-secondary">via Google Play</span>
           </p>
-          <p className="mt-8px text-14 leading-140 text-ink-secondary">
-            100% ad-free with every limit unlocked. Pick a flexible plan or pay once for life —
-            exact pricing shown in your currency in-app.
+          <p className="mt-8px text-14 leading-140 text-ink-secondary bp810:min-h-[40px]">
+            100% ad-free with every limit unlocked. Weekly, Monthly, Yearly (free trial), or
+            one-time Founder Lifetime.
           </p>
 
-          {/* 4 Google Play billing options */}
-          <div className="mt-20px grid grid-cols-2 gap-8px">
-            {PRO_PLANS.map((plan) => (
-              <div
-                key={plan.id}
-                className={cn(
-                  "rounded-8 px-12px py-10px shadow-hairline-12",
-                  plan.highlight ? "bg-pill-soft/60" : "bg-layer-1",
-                )}
-              >
-                <div className="flex items-center justify-between gap-6px">
-                  <span className="text-14 font-medium leading-130 text-ink-high">{plan.name}</span>
-                  {plan.badge ? (
-                    <span className="rounded-pill bg-brand/15 px-6px py-2px text-12 font-medium leading-100 text-ink-accent">
-                      {plan.badge}
-                    </span>
-                  ) : null}
-                </div>
-                <p className="mt-4px text-12 leading-130 text-ink-secondary">{plan.cadence}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-20px">
-            <DownloadButton variant="hero" className="w-full justify-center">
+          <div className="mt-24px">
+            <DownloadButton
+              variant="hero"
+              className="h-12 w-full justify-center px-20px text-16 sm:w-full"
+            >
               Get GupShupGo Pro on Google Play
             </DownloadButton>
           </div>
@@ -200,30 +180,68 @@ export default function ProPricingCards({
         </div>
       </div>
 
+      {/* Flexible Pro Plans strip — 4 equal padded cards */}
+      <div
+        data-testid="pro-plans-strip"
+        className={cn(
+          "mt-20px rounded-8 p-24px shadow-hairline-12 bp810:p-28px",
+          cardSurface,
+        )}
+      >
+        <div className="flex flex-col justify-between gap-8px bp810:flex-row bp810:items-baseline">
+          <h3 className="text-19 font-medium leading-130 text-ink-high">
+            Four ways to unlock GupShupGo Pro
+          </h3>
+          <p className="text-12 leading-130 text-ink-secondary">
+            Exact localized prices shown inside Google Play before checkout
+          </p>
+        </div>
+
+        <div className="mt-20px grid gap-12px sm:grid-cols-2 bp810:grid-cols-4">
+          {PRO_PLANS.map((plan) => (
+            <div
+              key={plan.id}
+              className={cn(
+                "flex flex-col justify-between gap-8px rounded-8 p-16px shadow-hairline-12",
+                plan.highlight ? "bg-pill-soft/60 ring-1 ring-brand/30" : "bg-layer-1",
+              )}
+            >
+              <div className="flex items-center justify-between gap-8px">
+                <span className="text-16 font-medium leading-130 text-ink-high">{plan.name}</span>
+                {plan.badge ? (
+                  <span className="shrink-0 rounded-pill bg-pill-soft px-8px py-4px text-11 font-medium leading-100 text-pill-soft-fg">
+                    {plan.badge}
+                  </span>
+                ) : null}
+              </div>
+              <p className="text-13 leading-140 text-ink-secondary">{plan.cadence}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* One-time add-on packs strip */}
       <div
         data-testid="pro-addons-strip"
         className={cn(
-          "mt-20px rounded-8 p-20px shadow-hairline-12 bp810:p-24px",
+          "mt-16px rounded-8 p-24px shadow-hairline-12 bp810:p-28px",
           cardSurface,
         )}
       >
-        <div className="flex flex-col gap-16px bp810:flex-row bp810:items-center bp810:justify-between">
-          <div>
-            <p className="text-12 font-medium uppercase leading-130 tracking-wider text-ink-accent">
-              No subscription required
-            </p>
-            <h3 className="mt-4px text-19 font-medium leading-130 text-ink-high">
-              One-Time Add-On Packs &amp; Taste of Pro
-            </h3>
-            <p className="mt-4px text-14 leading-140 text-ink-secondary">
-              Need extra AI messages or streak protection without subscribing? Top up inside the app,
-              or watch a short rewarded ad to unlock a single PDF export or Voice Transcription free.
-            </p>
-          </div>
+        <div>
+          <p className="text-12 font-medium uppercase leading-130 tracking-wider text-ink-accent">
+            No subscription required
+          </p>
+          <h3 className="mt-4px text-19 font-medium leading-130 text-ink-high">
+            One-Time Add-On Packs &amp; Taste of Pro
+          </h3>
+          <p className="mt-8px text-14 leading-140 text-ink-secondary">
+            Need extra AI messages or streak protection without subscribing? Top up inside the app,
+            or watch a short rewarded ad to unlock a single PDF export or Voice Transcription free.
+          </p>
         </div>
 
-        <div className="mt-16px grid gap-12px bp810:grid-cols-2">
+        <div className="mt-20px grid gap-12px bp810:grid-cols-2">
           {PRO_ADDONS.map((addon, index) => {
             const Icon = index === 0 ? Sparkles : Flame;
             return (
@@ -239,10 +257,10 @@ export default function ProPricingCards({
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-8px">
-                    <p className="text-15 font-medium leading-130 text-ink-high">{addon.name}</p>
+                    <p className="text-16 font-medium leading-130 text-ink-high">{addon.name}</p>
                     <Pill tint="soft">{addon.badge}</Pill>
                   </div>
-                  <p className="mt-4px text-14 leading-140 text-ink-secondary">{addon.subtitle}</p>
+                  <p className="mt-6px text-14 leading-140 text-ink-secondary">{addon.subtitle}</p>
                 </div>
               </div>
             );

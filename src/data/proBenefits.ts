@@ -149,36 +149,45 @@ export interface CardFeatureItem {
   readonly included: boolean;
 }
 
+/**
+ * Head-to-head comparison rows for the side-by-side Free vs Pro cards.
+ *
+ * Every index `i` in `FREE_CARD_FEATURES` maps directly to `PRO_CARD_FEATURES[i]`:
+ *   - Rows 0–9 lead with exact Free limits / missing features vs Pro unlocks.
+ *   - Rows 10–13 confirm the shared privacy & core capabilities both tiers include.
+ */
 export const FREE_CARD_FEATURES: readonly CardFeatureItem[] = [
-  { title: 'End-to-end encrypted chats, media & calls (Signal protocol)', included: true },
-  { title: 'Offline Bluetooth & Wi-Fi Direct mesh chat', included: true },
-  { title: 'PIN-protected Secret Vault & View-once media', included: true },
-  { title: 'Text, photo & 30-second video Moments', included: true },
-  { title: 'Lock 1 chat with fingerprint or screen lock', included: true },
-  { title: 'Plain-text (.txt) chat export + 2-minute voice notes', included: true },
-  { title: 'Daily Gup AI messages + Taste-of-Pro rewarded ad unlocks', included: true },
-  { title: 'Anonymous chat, Gup Arcade & 16 native languages', included: true },
-  { title: '100% ad-free experience', included: false },
-  { title: 'Unlimited Voice Transcription & Catch-Up summaries', included: false },
-  { title: 'Unlimited Chat Lock & Ghost Status viewing', included: false },
-  { title: 'HD photo & 90-second video Moments', included: false },
-  { title: 'Live screen sharing & unlimited voice notes', included: false },
-  { title: 'Unlimited styled PDF export & custom wallpapers / icons', included: false },
-  { title: '1 free weekly Bond Restore & Pro badge', included: false },
+  { title: 'Ad-free experience (ads on free tier)', included: false },
+  { title: 'Daily Gup AI messages (limited quota)', included: true },
+  { title: 'Lock 1 chat with biometrics', included: true },
+  { title: 'Ghost Status (private Moments viewing)', included: false },
+  { title: 'Photo & 30-second video Moments', included: true },
+  { title: 'Voice notes up to 2 minutes', included: true },
+  { title: 'Plain-text (.txt) chat export', included: true },
+  { title: 'Live screen sharing in calls', included: false },
+  { title: 'Light, dark & preset wallpapers', included: true },
+  { title: 'Bond Restore via points or rewarded ad', included: true },
+  { title: 'Signal E2EE on chats, media & calls', included: true },
+  { title: 'Offline Bluetooth & Wi-Fi Direct mesh', included: true },
+  { title: 'PIN-protected Vault & View-once media', included: true },
+  { title: 'Anonymous chat, Gup Arcade & 16 languages', included: true },
 ];
 
 export const PRO_CARD_FEATURES: readonly string[] = [
   '100% ad-free across every screen',
-  'Expanded daily Gup AI + unlimited Voice Transcription & Catch-Up',
-  'Unlimited Biometric Chat Lock with custom auto-relock',
-  'Ghost Status — view Moments without appearing in viewer lists',
+  'Expanded Gup AI + unlimited Transcription & Catch-Up',
+  'Unlimited Biometric Chat Lock + auto-relock',
+  'Ghost Status — view Moments privately',
   'HD photo & 90-second video Moments',
-  'Unlimited voice-note duration & HD media uploads',
-  'Live real-time Screen Sharing during HD calls',
-  'Unlimited styled PDF chat export with bubbles, dates & photos',
-  'Exclusive themes, custom gallery wallpapers & custom app icons',
-  '1 free Bond Restore every week + Pro profile badge',
-  'Everything in Free — Signal E2EE, Vault, Mesh & Arcade included',
+  'Unlimited voice notes & HD media uploads',
+  'Unlimited styled PDF export with bubbles & photos',
+  'Live real-time screen sharing in HD calls',
+  'Exclusive themes, gallery wallpapers & app icons',
+  '1 free Bond Restore weekly + Pro badge',
+  'Signal E2EE on chats, media & calls',
+  'Offline Bluetooth & Wi-Fi Direct mesh',
+  'PIN-protected Vault & View-once media',
+  'Anonymous chat, Gup Arcade & 16 languages',
 ];
 
 export type FreeCellType = 'check' | 'limit' | 'cross' | 'badge';
