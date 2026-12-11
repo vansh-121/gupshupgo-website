@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "next-themes";
 import { Menu, X } from "lucide-react";
 
+import { PRO_LAUNCHED } from "@/config/app";
 import { NAV_SECTIONS } from "@/data/sections";
 import type { SectionId, SectionMeta } from "@/data/sections";
 import { useSectionNavigation } from "@/hooks/useSectionNavigation";
@@ -45,7 +46,6 @@ const DESKTOP_SECTION_IDS: readonly SectionId[] = [
   "privacy",
   "calling",
   "anonymous",
-  "pro",
 ];
 
 const DESKTOP_SECTIONS: readonly SectionMeta[] = DESKTOP_SECTION_IDS.map((id) =>
@@ -489,6 +489,20 @@ export default function SiteHeader() {
                 </li>
               );
             })}
+            {PRO_LAUNCHED ? (
+              <li>
+                <Link
+                  to="/pro"
+                  aria-current={location.pathname === "/pro" ? "page" : undefined}
+                  className={cn(
+                    linkClasses,
+                    location.pathname === "/pro" && ACTIVE_CLASSES[foreground],
+                  )}
+                >
+                  Pro
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link
                 to="/blog"
@@ -547,7 +561,7 @@ export default function SiteHeader() {
               Every section the page renders, in registry order.
             */}
             <ul aria-label="Page sections" className="flex flex-col gap-2px">
-              {NAV_SECTIONS.map((section) => (
+              {NAV_SECTIONS.filter((section) => section.id !== "pro").map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
@@ -558,6 +572,22 @@ export default function SiteHeader() {
                   </a>
                 </li>
               ))}
+              {PRO_LAUNCHED ? (
+                <li key="pro-mobile">
+                  <Link
+                    to="/pro"
+                    onClick={() => mobileMenu.close(false)}
+                    aria-current={location.pathname === "/pro" ? "page" : undefined}
+                    className={cn(
+                      linkClasses,
+                      "w-full",
+                      location.pathname === "/pro" && ACTIVE_CLASSES[foreground],
+                    )}
+                  >
+                    GupShupGo Pro
+                  </Link>
+                </li>
+              ) : null}
               <li key="blog-mobile">
                 <Link
                   to="/blog"
