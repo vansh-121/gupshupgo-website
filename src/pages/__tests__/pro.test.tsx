@@ -1,14 +1,16 @@
-import { describe, expect, it } from "vitest";
-import { screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 
 import ProPage from "@/pages/ProPage";
 import { PLAY_STORE_URL, PRO_ANDROID_INTENT_URL } from "@/config/app";
+import { getRegionPricing, SUPPORTED_PRICING_REGIONS } from "@/data/pppPricing";
 import {
   PRO_ADDONS,
   PRO_COMPARISON_CATEGORIES,
   PRO_PAGE_FAQ,
   PRO_PLANS,
 } from "@/data/proBenefits";
+import { _resetEdgeRegionCacheForTests } from "@/lib/pricingRegion";
 import { renderWithProviders } from "@/test/renderWithProviders";
 
 function readJsonLd(): Array<Record<string, unknown>> {
@@ -98,5 +100,78 @@ describe("GupShupGo Pro page (/pro)", () => {
     expect(PRO_ANDROID_INTENT_URL).toContain(
       `S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)}`,
     );
+  });
+
+  afterEach(() => {
+    window.localStorage.clear();
+    _resetEdgeRegionCacheForTests();
+    vi.restoreAllMocks();
+  });
+
+  it("loads all 174 PPP regions and switches exact prices between US, India, and Pakistan", () => {
+    expect(SUPPORTED_PRICING_REGIONS).toHaveLength(174);
+    expect(getRegionPricing("US")).toMatchObject({
+      currency: "USD",
+      weekly: 1.49,
+      monthly: 4.99,
+      yearly: 39.99,
+      lifetime: 119.99,
+      aiCredits100: 2.49,
+      freezePack3: 1.49,
+    });
+    expect(getRegionPricing("IN")).toMatchObject({
+      currency: "INR",
+      weekly: 29,
+      monthly: 99,
+      yearly: 799,
+      lifetime: 2499,
+      aiCredits100: 49,
+      freezePack3: 29,
+    });
+    expect(getRegionPricing("PK")).toMatchObject({
+      currency: "PKR",
+      weekly: 99,
+      monthly: 325,
+      yearly: 2599,
+      lifetime: 8199,
+      aiCredits100: 199,
+      freezePack3: 99,
+    });
+
+    renderWithProviders(<ProPage />, { route: "/pro" });
+    const select = screen.getByTestId("pricing-region-select") as HTMLSelectElement;
+
+    fireEvent.change(select, { target: { value: "US" } });
+    expect(screen.getByTestId("pro-plan-monthly").textContent).toContain("$4.99");
+    expect(screen.getByTestId("pro-plan-yearly").textContent).toContain("$39.99");
+    expect(screen.getByTestId("pro-plan-lifetime").textContent).toContain("$119.99");
+
+    fireEvent.change(select, { target: { value: "IN" } });
+    expect(screen.getByTestId("pro-plan-weekly").textContent).toContain("₹29");
+    expect(screen.getByTestId("pro-plan-monthly").textContent).toContain("₹99");
+    expect(screen.getByTestId("pro-plan-yearly").textContent).toContain("₹799");
+    expect(screen.getByTestId("pro-plan-lifetime").textContent).toContain("₹2,499");
+    expect(screen.getByTestId("pro-addon-ai-credits-100").textContent).toContain("₹49");
+
+    fireEvent.change(select, { target: { value: "PK" } });
+    expect(screen.getByTestId("pro-plan-monthly").textContent).toContain("325");
+    expect(screen.getByTestId("pro-plan-yearly").textContent).toContain("2,599");
+    expect(screen.getByTestId("pro-plan-lifetime").textContent).toContain("8,199");
+  });
+
+  it("auto-detects visitor country from the first-party /api/region edge endpoint", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(JSON.stringify({ country: "PK" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    renderWithProviders(<ProPage />, { route: "/pro" });
+
+    await waitFor(() => {
+      expect(screen.getByTestId("pro-plan-monthly").textContent).toContain("325");
+    });
+    expect(screen.getByTestId("pro-plan-lifetime").textContent).toContain("8,199");
   });
 });

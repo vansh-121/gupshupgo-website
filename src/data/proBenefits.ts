@@ -397,9 +397,9 @@ export const PRO_PAGE_FAQ: readonly ProFaqItem[] = [
       'Every Pro plan unlocks the exact same full feature set and removes all ads. Weekly, Monthly, and Yearly (which includes a free trial for eligible new subscribers) renew automatically through Google Play until you cancel. Founder Lifetime is a single one-time purchase with no recurring charges for the life of your account.',
   },
   {
-    question: 'Where do I see exact prices in my currency?',
+    question: 'How does regional pricing work?',
     answer:
-      'GupShupGo uses Google Play Billing, so exact localized prices, taxes, and free-trial eligibility are shown directly on the Pro screen inside the Android app before you confirm anything.',
+      'GupShupGo uses purchasing-power-parity (PPP) pricing across 174 Google Play regions so Pro stays fair in every country. The website automatically displays your local currency and lets you preview other regions; final checkout price, taxes, and free-trial eligibility are always confirmed by Google Play inside the app.',
   },
   {
     question: 'Can I try Pro features like PDF Export or Voice Transcription without subscribing?',

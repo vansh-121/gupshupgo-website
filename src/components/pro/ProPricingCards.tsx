@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Crown,
   Flame,
+  Globe,
   Minus,
   ShieldCheck,
   Sparkles,
@@ -18,7 +19,14 @@ import {
   PRO_ADDONS,
   PRO_CARD_FEATURES,
   PRO_PLANS,
+  type ProPlanOption,
 } from "@/data/proBenefits";
+import {
+  POPULAR_PRICING_REGIONS,
+  SUPPORTED_PRICING_REGIONS,
+  getRegionDisplayName,
+  useRegionalPricing,
+} from "@/lib/pricingRegion";
 import { cn } from "@/lib/utils";
 
 const INITIAL_VISIBLE_COUNT = 7;
@@ -52,6 +60,16 @@ export default function ProPricingCards({
   className,
 }: ProPricingCardsProps) {
   const [showAll, setShowAll] = useState(false);
+  const {
+    region,
+    regionName,
+    pricing,
+    yearlySavingsPercent,
+    isManual,
+    setRegion,
+    resetToAuto,
+    formatPrice,
+  } = useRegionalPricing();
 
   const visibleFree = showAll
     ? FREE_CARD_FEATURES
@@ -62,8 +80,89 @@ export default function ProPricingCards({
 
   const totalCount = FREE_CARD_FEATURES.length;
 
+  const regionOptions = useMemo(() => {
+    const popularSet = new Set(POPULAR_PRICING_REGIONS);
+    const popular = POPULAR_PRICING_REGIONS.map((code) => ({
+      code,
+      label: getRegionDisplayName(code),
+    }));
+    const others = SUPPORTED_PRICING_REGIONS.filter((code) => !popularSet.has(code))
+      .map((code) => ({ code, label: getRegionDisplayName(code) }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+    return { popular, others };
+  }, []);
+
+  const planPriceFor = (id: ProPlanOption["id"]): { price: string; suffix: string } => {
+    switch (id) {
+      case "weekly":
+        return { price: formatPrice(pricing.weekly), suffix: "/ week" };
+      case "monthly":
+        return { price: formatPrice(pricing.monthly), suffix: "/ month" };
+      case "yearly":
+        return { price: formatPrice(pricing.yearly), suffix: "/ year" };
+      case "lifetime":
+        return { price: formatPrice(pricing.lifetime), suffix: "one-time" };
+    }
+  };
+
+  const addonPriceFor = (id: string): string =>
+    id === "ai-credits-100"
+      ? formatPrice(pricing.aiCredits100)
+      : formatPrice(pricing.freezePack3);
+
   return (
     <div className={cn("mx-auto w-full max-w-[880px]", className)}>
+      {/* Compact region / currency selector bar */}
+      <div className="mb-16px flex flex-wrap items-center justify-between gap-12px">
+        <p className="inline-flex items-center gap-6px text-13 leading-140 text-ink-secondary">
+          <Globe className="h-4 w-4 shrink-0 text-ink-accent" aria-hidden="true" />
+          <span>
+            Local Google Play pricing for{" "}
+            <strong className="font-medium text-ink-high">{regionName}</strong> ({pricing.currency})
+          </span>
+        </p>
+
+        <div className="flex items-center gap-8px">
+          {isManual ? (
+            <button
+              type="button"
+              onClick={resetToAuto}
+              className="text-12 font-medium text-ink-accent underline-offset-4 transition-standard hover:underline"
+            >
+              Auto-detect
+            </button>
+          ) : null}
+          <label className="inline-flex items-center gap-8px text-13 text-ink-secondary">
+            <span className="sr-only">Select country or region for pricing</span>
+            <select
+              data-testid="pricing-region-select"
+              aria-label="Pricing country or region"
+              value={region}
+              onChange={(e) => setRegion(e.target.value)}
+              className={cn(
+                "h-9 max-w-[220px] cursor-pointer rounded-8 px-12px text-13 font-medium leading-100 text-ink-high shadow-hairline-12 transition-standard focus:outline-none focus:ring-2 focus:ring-brand/40",
+                cardSurface,
+              )}
+            >
+              <optgroup label="Popular regions">
+                {regionOptions.popular.map((opt) => (
+                  <option key={opt.code} value={opt.code}>
+                    {opt.label} ({opt.code})
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="All regions (174)">
+                {regionOptions.others.map((opt) => (
+                  <option key={opt.code} value={opt.code}>
+                    {opt.label} ({opt.code})
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </label>
+        </div>
+      </div>
+
       {/* Unified responsive Free vs Pro comparison container */}
       <div
         data-testid="pro-comparison-container"
@@ -84,7 +183,9 @@ export default function ProPricingCards({
             </div>
 
             <p className="mt-16px flex flex-wrap items-baseline gap-8px">
-              <span className="text-h2-xs font-medium text-ink-high">Free</span>
+              <span className="text-h2-xs font-medium text-ink-high">
+                {formatPrice(0)}
+              </span>
               <span className="text-14 leading-140 text-ink-secondary">forever</span>
             </p>
             <p className="mt-8px text-14 leading-140 text-ink-secondary bp810:min-h-[40px]">
@@ -151,13 +252,19 @@ export default function ProPricingCards({
               <Pill tint="soft">Free trial · Lifetime pass</Pill>
             </div>
 
-            <p className="mt-16px flex flex-wrap items-baseline gap-x-8px gap-y-4px">
-              <span className="text-h2-xs font-medium text-ink-high">Go Pro</span>
-              <span className="text-14 leading-140 text-ink-secondary">via Google Play</span>
+            <p
+              data-testid="pro-card-price"
+              className="mt-16px flex flex-wrap items-baseline gap-x-8px gap-y-4px"
+            >
+              <span className="text-h2-xs font-medium text-ink-high">
+                {formatPrice(pricing.monthly)}
+              </span>
+              <span className="text-14 leading-140 text-ink-secondary">/ month</span>
             </p>
             <p className="mt-8px text-14 leading-140 text-ink-secondary bp810:min-h-[40px]">
-              100% ad-free with every limit unlocked. Weekly, Monthly, Yearly (free trial), or
-              one-time Founder Lifetime.
+              Or {formatPrice(pricing.yearly)}/yr
+              {yearlySavingsPercent > 0 ? ` (save ${yearlySavingsPercent}%)` : ""} with a free
+              trial, or {formatPrice(pricing.lifetime)} Founder Lifetime.
             </p>
 
             <div className="mt-20px">
@@ -227,7 +334,7 @@ export default function ProPricingCards({
         </div>
       </div>
 
-      {/* Flexible Pro Plans strip — 4 equal padded cards */}
+      {/* Flexible Pro Plans strip — 4 equal padded cards with exact regional prices */}
       <div
         data-testid="pro-plans-strip"
         className={cn(
@@ -240,30 +347,44 @@ export default function ProPricingCards({
             Four ways to unlock GupShupGo Pro
           </h3>
           <p className="text-12 leading-130 text-ink-secondary">
-            Exact localized prices shown inside Google Play before checkout
+            {regionName} ({pricing.currency}) · Managed via Google Play
           </p>
         </div>
 
         <div className="mt-20px grid gap-12px sm:grid-cols-2 bp810:grid-cols-4">
-          {PRO_PLANS.map((plan) => (
-            <div
-              key={plan.id}
-              className={cn(
-                "flex flex-col justify-between gap-8px rounded-8 p-16px shadow-hairline-12",
-                plan.highlight ? "bg-pill-soft/60 ring-1 ring-brand/30" : "bg-layer-1",
-              )}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-8px">
-                <span className="text-16 font-medium leading-130 text-ink-high">{plan.name}</span>
-                {plan.badge ? (
-                  <span className="shrink-0 rounded-pill bg-pill-soft px-8px py-4px text-11 font-medium leading-100 text-pill-soft-fg">
-                    {plan.badge}
-                  </span>
-                ) : null}
+          {PRO_PLANS.map((plan) => {
+            const { price, suffix } = planPriceFor(plan.id);
+            const badgeText =
+              plan.id === "yearly" && yearlySavingsPercent > 0
+                ? `Save ${yearlySavingsPercent}%`
+                : plan.badge;
+            return (
+              <div
+                key={plan.id}
+                data-testid={`pro-plan-${plan.id}`}
+                className={cn(
+                  "flex flex-col justify-between gap-12px rounded-8 p-16px shadow-hairline-12",
+                  plan.highlight ? "bg-pill-soft/60 ring-1 ring-brand/30" : "bg-layer-1",
+                )}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-8px">
+                  <span className="text-14 font-medium leading-130 text-ink-high">{plan.name}</span>
+                  {badgeText ? (
+                    <span className="shrink-0 rounded-pill bg-pill-soft px-8px py-4px text-11 font-medium leading-100 text-pill-soft-fg">
+                      {badgeText}
+                    </span>
+                  ) : null}
+                </div>
+                <div>
+                  <p className="flex flex-wrap items-baseline gap-4px">
+                    <span className="text-21 font-medium leading-110 text-ink-high">{price}</span>
+                    <span className="text-12 leading-130 text-ink-secondary">{suffix}</span>
+                  </p>
+                  <p className="mt-6px text-12 leading-140 text-ink-secondary">{plan.cadence}</p>
+                </div>
               </div>
-              <p className="text-13 leading-140 text-ink-secondary">{plan.cadence}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -294,6 +415,7 @@ export default function ProPricingCards({
             return (
               <div
                 key={addon.id}
+                data-testid={`pro-addon-${addon.id}`}
                 className="flex items-start gap-12px rounded-8 bg-layer-1 p-16px shadow-hairline-12"
               >
                 <span
@@ -302,10 +424,12 @@ export default function ProPricingCards({
                 >
                   <Icon className="h-4 w-4" />
                 </span>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-8px">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-8px">
                     <p className="text-16 font-medium leading-130 text-ink-high">{addon.name}</p>
-                    <Pill tint="soft">{addon.badge}</Pill>
+                    <span className="shrink-0 text-16 font-medium leading-130 text-ink-accent">
+                      {addonPriceFor(addon.id)}
+                    </span>
                   </div>
                   <p className="mt-6px text-14 leading-140 text-ink-secondary">{addon.subtitle}</p>
                 </div>
@@ -319,7 +443,7 @@ export default function ProPricingCards({
       <p className="mt-20px flex flex-wrap items-center justify-center gap-x-8px gap-y-4px text-center text-12 leading-130 text-ink-secondary">
         <ShieldCheck className="h-4 w-4 shrink-0 text-ink-accent" aria-hidden="true" />
         <span>
-          Billed securely via Google Play · Opens Pro directly in-app on Android · See our{" "}
+          Billed via Google Play · Final price &amp; local taxes confirmed at checkout · See our{" "}
           <Link
             to="/terms"
             className="text-ink-high underline underline-offset-4 transition-standard hover:text-ink-accent"
