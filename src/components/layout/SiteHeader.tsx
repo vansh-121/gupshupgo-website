@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent, RefObject } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "next-themes";
-import { Menu, X } from "lucide-react";
+import { Crown, Menu, X } from "lucide-react";
 
 import { PRO_LAUNCHED } from "@/config/app";
 import { NAV_SECTIONS } from "@/data/sections";
@@ -33,20 +33,13 @@ const MOBILE_PANEL_ID = "site-header-mobile-nav";
 
 
 /**
- * The section links the desktop pill carries, flat, in this order (Req 8.5).
+ * The in-page section anchors the pill carries.
  *
- * Resolved against `NAV_SECTIONS` rather than duplicated as label/href pairs, so
- * the row stays flag-aware: `pro` is absent from `NAV_SECTIONS` while
- * `PRO_LAUNCHED` is false and simply does not render.
+ * Kept intentionally lean (2 homepage anchors + 3 high-intent routes = 5 links
+ * total on desktop) so the floating pill stays sleek, scannable, and balanced
+ * instead of listing every homepage sub-section.
  */
-const DESKTOP_SECTION_IDS: readonly SectionId[] = [
-  "features",
-  "mesh",
-  "arcade",
-  "privacy",
-  "calling",
-  "anonymous",
-];
+const DESKTOP_SECTION_IDS: readonly SectionId[] = ["features", "privacy"];
 
 const DESKTOP_SECTIONS: readonly SectionMeta[] = DESKTOP_SECTION_IDS.map((id) =>
   NAV_SECTIONS.find((section) => section.id === id),
@@ -397,6 +390,13 @@ export default function SiteHeader() {
   const linkClasses = cn(NAV_LINK_BASE, HOVER_CLASSES[foreground]);
   const iconButtonClasses = cn(ICON_BUTTON_BASE, HOVER_CLASSES[foreground]);
 
+  const isProRoute = location.pathname === "/pro";
+  const isCompareRoute =
+    location.pathname === "/compare" || location.pathname.startsWith("/gupshupgo-vs-");
+  const isBlogRoute = location.pathname.startsWith("/blog");
+  const isFaqRoute = location.pathname === "/faq";
+  const isSupportRoute = location.pathname === "/support";
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-12px z-50 px-20px bp810:top-16px bp810:px-36px">
       <div
@@ -464,23 +464,16 @@ export default function SiteHeader() {
           aria-label="Main"
           className="flex flex-1 items-center justify-end gap-4px bp1024:ml-8px bp1024:flex-none bp1024:justify-start bp1024:gap-2px"
         >
-          {/* Desktop section links (>=1024px), flat */}
-          <ul className="hidden items-center gap-2px bp1024:flex">
-
+          {/* Desktop primary links (>=1024px) — clean 5-link pill */}
+          <ul className="hidden items-center gap-4px bp1024:flex">
             {DESKTOP_SECTIONS.map((section) => {
-              const isActive = section.id === activeSection;
+              const isActive = location.pathname === "/" && section.id === activeSection;
 
               return (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
                     onClick={handleLinkClick(section.id)}
-                    /*
-                      `location` rather than `page`: these are in-page anchors
-                      into the current document, not links to the current route.
-                      This is the primary signal — the wash below is the visual
-                      echo of it, never a colour-only indicator.
-                    */
                     aria-current={isActive ? "location" : undefined}
                     className={cn(linkClasses, isActive && ACTIVE_CLASSES[foreground])}
                   >
@@ -493,24 +486,28 @@ export default function SiteHeader() {
               <li>
                 <Link
                   to="/pro"
-                  aria-current={location.pathname === "/pro" ? "page" : undefined}
-                  className={cn(
-                    linkClasses,
-                    location.pathname === "/pro" && ACTIVE_CLASSES[foreground],
-                  )}
+                  aria-current={isProRoute ? "page" : undefined}
+                  className={cn(linkClasses, "gap-6px", isProRoute && ACTIVE_CLASSES[foreground])}
                 >
-                  Pro
+                  <Crown aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-accent" />
+                  <span>Pro</span>
                 </Link>
               </li>
             ) : null}
             <li>
               <Link
+                to="/compare"
+                aria-current={isCompareRoute ? "page" : undefined}
+                className={cn(linkClasses, isCompareRoute && ACTIVE_CLASSES[foreground])}
+              >
+                Compare
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/blog"
-                aria-current={location.pathname.startsWith("/blog") ? "page" : undefined}
-                className={cn(
-                  linkClasses,
-                  location.pathname.startsWith("/blog") && ACTIVE_CLASSES[foreground],
-                )}
+                aria-current={isBlogRoute ? "page" : undefined}
+                className={cn(linkClasses, isBlogRoute && ACTIVE_CLASSES[foreground])}
               >
                 Blog
               </Link>
@@ -557,11 +554,8 @@ export default function SiteHeader() {
             className={cn(PANEL_BASE, "left-0 right-0 top-[calc(100%+12px)] bp1024:hidden")}
 
           >
-            {/*
-              Every section the page renders, in registry order.
-            */}
-            <ul aria-label="Page sections" className="flex flex-col gap-2px">
-              {NAV_SECTIONS.filter((section) => section.id !== "pro").map((section) => (
+            <ul aria-label="Main navigation" className="flex flex-col gap-2px">
+              {DESKTOP_SECTIONS.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
@@ -577,29 +571,69 @@ export default function SiteHeader() {
                   <Link
                     to="/pro"
                     onClick={() => mobileMenu.close(false)}
-                    aria-current={location.pathname === "/pro" ? "page" : undefined}
+                    aria-current={isProRoute ? "page" : undefined}
                     className={cn(
                       linkClasses,
-                      "w-full",
-                      location.pathname === "/pro" && ACTIVE_CLASSES[foreground],
+                      "w-full gap-8px",
+                      isProRoute && ACTIVE_CLASSES[foreground],
                     )}
                   >
-                    GupShupGo Pro
+                    <Crown aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-accent" />
+                    <span>GupShupGo Pro</span>
                   </Link>
                 </li>
               ) : null}
+              <li key="compare-mobile">
+                <Link
+                  to="/compare"
+                  onClick={() => mobileMenu.close(false)}
+                  aria-current={isCompareRoute ? "page" : undefined}
+                  className={cn(
+                    linkClasses,
+                    "w-full",
+                    isCompareRoute && ACTIVE_CLASSES[foreground],
+                  )}
+                >
+                  Compare
+                </Link>
+              </li>
               <li key="blog-mobile">
                 <Link
                   to="/blog"
                   onClick={() => mobileMenu.close(false)}
-                  aria-current={location.pathname.startsWith("/blog") ? "page" : undefined}
+                  aria-current={isBlogRoute ? "page" : undefined}
                   className={cn(
                     linkClasses,
                     "w-full",
-                    location.pathname.startsWith("/blog") && ACTIVE_CLASSES[foreground],
+                    isBlogRoute && ACTIVE_CLASSES[foreground],
                   )}
                 >
                   Blog &amp; Guides
+                </Link>
+              </li>
+              <li aria-hidden="true" className="my-4px h-px w-full bg-hairline-12" />
+              <li key="faq-mobile">
+                <Link
+                  to="/faq"
+                  onClick={() => mobileMenu.close(false)}
+                  aria-current={isFaqRoute ? "page" : undefined}
+                  className={cn(linkClasses, "w-full", isFaqRoute && ACTIVE_CLASSES[foreground])}
+                >
+                  FAQ
+                </Link>
+              </li>
+              <li key="support-mobile">
+                <Link
+                  to="/support"
+                  onClick={() => mobileMenu.close(false)}
+                  aria-current={isSupportRoute ? "page" : undefined}
+                  className={cn(
+                    linkClasses,
+                    "w-full",
+                    isSupportRoute && ACTIVE_CLASSES[foreground],
+                  )}
+                >
+                  Support
                 </Link>
               </li>
             </ul>
