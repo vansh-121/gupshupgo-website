@@ -2,7 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent, RefObject } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "next-themes";
-import { Crown, Menu, X } from "lucide-react";
+import {
+  BookOpen,
+  ChevronDown,
+  Crown,
+  Heart,
+  HelpCircle,
+  LifeBuoy,
+  Mail,
+  Menu,
+  X,
+} from "lucide-react";
 
 import { PRO_LAUNCHED } from "@/config/app";
 import { NAV_SECTIONS } from "@/data/sections";
@@ -44,6 +54,54 @@ const DESKTOP_SECTION_IDS: readonly SectionId[] = ["features", "privacy"];
 const DESKTOP_SECTIONS: readonly SectionMeta[] = DESKTOP_SECTION_IDS.map((id) =>
   NAV_SECTIONS.find((section) => section.id === id),
 ).filter((section): section is SectionMeta => section !== undefined);
+
+const RESOURCES_PANEL_ID = "site-header-resources-menu";
+
+interface ResourceNavItem {
+  readonly label: string;
+  readonly description: string;
+  readonly to: string;
+  readonly Icon: typeof BookOpen;
+  readonly match: (pathname: string) => boolean;
+}
+
+const RESOURCE_LINKS: readonly ResourceNavItem[] = [
+  {
+    label: "Blog & Guides",
+    description: "Privacy guides, mesh tips & updates",
+    to: "/blog",
+    Icon: BookOpen,
+    match: (pathname) => pathname.startsWith("/blog"),
+  },
+  {
+    label: "FAQ",
+    description: "Common questions & Pro billing",
+    to: "/faq",
+    Icon: HelpCircle,
+    match: (pathname) => pathname === "/faq",
+  },
+  {
+    label: "Support Centre",
+    description: "Troubleshooting & quick fixes",
+    to: "/support",
+    Icon: LifeBuoy,
+    match: (pathname) => pathname === "/support",
+  },
+  {
+    label: "About GupShupGo",
+    description: "Our mission & privacy principles",
+    to: "/about",
+    Icon: Heart,
+    match: (pathname) => pathname === "/about",
+  },
+  {
+    label: "Contact",
+    description: "Reach our team directly",
+    to: "/contact",
+    Icon: Mail,
+    match: (pathname) => pathname === "/contact",
+  },
+];
 
 /**
  * Pill_Nav foreground variants (Req 8.3).
@@ -370,9 +428,18 @@ export default function SiteHeader() {
   const activeSection = useActiveSection(DESKTOP_SECTION_IDS);
 
   const mobileMenu = useDisclosure();
+  const resourcesMenu = useDisclosure();
+  const closeMobileMenu = mobileMenu.close;
+  const closeResourcesMenu = resourcesMenu.close;
 
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Close open disclosures automatically whenever navigation changes the route.
+  useEffect(() => {
+    closeMobileMenu(false);
+    closeResourcesMenu(false);
+  }, [location.pathname, location.hash, closeMobileMenu, closeResourcesMenu]);
 
   const handleLinkClick =
     (sectionId: SectionId, disclosure?: Disclosure) => (event: MouseEvent<HTMLAnchorElement>) => {
@@ -393,9 +460,7 @@ export default function SiteHeader() {
   const isProRoute = location.pathname === "/pro";
   const isCompareRoute =
     location.pathname === "/compare" || location.pathname.startsWith("/gupshupgo-vs-");
-  const isBlogRoute = location.pathname.startsWith("/blog");
-  const isFaqRoute = location.pathname === "/faq";
-  const isSupportRoute = location.pathname === "/support";
+  const isResourceRoute = RESOURCE_LINKS.some((item) => item.match(location.pathname));
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-12px z-50 px-20px bp810:top-16px bp810:px-36px">
@@ -503,14 +568,75 @@ export default function SiteHeader() {
                 Compare
               </Link>
             </li>
-            <li>
-              <Link
-                to="/blog"
-                aria-current={isBlogRoute ? "page" : undefined}
-                className={cn(linkClasses, isBlogRoute && ACTIVE_CLASSES[foreground])}
+            <li className="relative">
+              <button
+                ref={resourcesMenu.triggerRef}
+                type="button"
+                aria-expanded={resourcesMenu.isOpen}
+                aria-controls={RESOURCES_PANEL_ID}
+                onClick={() =>
+                  resourcesMenu.isOpen ? resourcesMenu.close(false) : resourcesMenu.open()
+                }
+                className={cn(
+                  linkClasses,
+                  "gap-4px",
+                  (resourcesMenu.isOpen || isResourceRoute) && ACTIVE_CLASSES[foreground],
+                )}
               >
-                Blog
-              </Link>
+                <span>Resources</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    "h-4 w-4 shrink-0 transition-transform motion-reduce:transition-none",
+                    resourcesMenu.isOpen && "rotate-180",
+                  )}
+                />
+              </button>
+
+              <div
+                id={RESOURCES_PANEL_ID}
+                ref={resourcesMenu.panelRef}
+                hidden={!resourcesMenu.isOpen}
+                onKeyDown={resourcesMenu.onKeyDown}
+                className={cn(
+                  PANEL_BASE,
+                  "right-0 top-[calc(100%+16px)] w-[280px] text-ink-high",
+                )}
+              >
+                <ul aria-label="Resources" className="flex flex-col gap-2px">
+                  {RESOURCE_LINKS.map(({ label, description, to, Icon, match }) => {
+                    const active = match(location.pathname);
+                    return (
+                      <li key={to}>
+                        <Link
+                          to={to}
+                          onClick={() => resourcesMenu.close(false)}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "flex min-h-[44px] items-start gap-12px rounded-8 px-12px py-10px transition-standard motion-reduce:transition-none hover:bg-layer-2 focus-visible:bg-layer-2",
+                            active && "bg-layer-2",
+                          )}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-2px inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-8 bg-pill-soft text-pill-soft-fg"
+                          >
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-14 font-medium leading-120 text-ink-high">
+                              {label}
+                            </span>
+                            <span className="mt-2px block text-12 leading-130 text-ink-secondary">
+                              {description}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </li>
           </ul>
 
@@ -597,45 +723,28 @@ export default function SiteHeader() {
                   Compare
                 </Link>
               </li>
-              <li key="blog-mobile">
-                <Link
-                  to="/blog"
-                  onClick={() => mobileMenu.close(false)}
-                  aria-current={isBlogRoute ? "page" : undefined}
-                  className={cn(
-                    linkClasses,
-                    "w-full",
-                    isBlogRoute && ACTIVE_CLASSES[foreground],
-                  )}
-                >
-                  Blog &amp; Guides
-                </Link>
-              </li>
               <li aria-hidden="true" className="my-4px h-px w-full bg-hairline-12" />
-              <li key="faq-mobile">
-                <Link
-                  to="/faq"
-                  onClick={() => mobileMenu.close(false)}
-                  aria-current={isFaqRoute ? "page" : undefined}
-                  className={cn(linkClasses, "w-full", isFaqRoute && ACTIVE_CLASSES[foreground])}
-                >
-                  FAQ
-                </Link>
+              <li
+                aria-hidden="true"
+                className="px-12px pb-2px pt-4px text-11 font-medium uppercase leading-120 tracking-wider text-ink-secondary"
+              >
+                Resources
               </li>
-              <li key="support-mobile">
-                <Link
-                  to="/support"
-                  onClick={() => mobileMenu.close(false)}
-                  aria-current={isSupportRoute ? "page" : undefined}
-                  className={cn(
-                    linkClasses,
-                    "w-full",
-                    isSupportRoute && ACTIVE_CLASSES[foreground],
-                  )}
-                >
-                  Support
-                </Link>
-              </li>
+              {RESOURCE_LINKS.map(({ label, to, match }) => {
+                const active = match(location.pathname);
+                return (
+                  <li key={`mobile-${to}`}>
+                    <Link
+                      to={to}
+                      onClick={() => mobileMenu.close(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(linkClasses, "w-full", active && ACTIVE_CLASSES[foreground])}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </nav>
