@@ -39,7 +39,7 @@ export default function PrivacyPolicy() {
           Privacy Policy
         </h1>
 
-        <p className="mb-48px text-14 leading-140 text-ink-secondary">Last Updated: December 9, 2026</p>
+        <p className="mb-48px text-14 leading-140 text-ink-secondary">Last Updated: December 14, 2026</p>
 
         <div className="space-y-40px text-16 leading-140 text-ink-secondary">
           <Section title="1. Introduction">
@@ -100,7 +100,18 @@ export default function PrivacyPolicy() {
             <ul className="mt-8px list-disc space-y-4px pl-20px">
               <li><strong className="font-medium text-ink-high">Firebase (Google LLC)</strong> — Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging (FCM), Remote Config, Crashlytics, and Performance Monitoring.</li>
               <li><strong className="font-medium text-ink-high">Google Play Billing (Google LLC)</strong> — Payment processing, subscription management, free trials, and refund handling for GupShupGo Pro and add-on packs.</li>
-              <li><strong className="font-medium text-ink-high">Google AdMob &amp; UMP Consent (Google LLC)</strong> — Banner, native, interstitial, and optional rewarded ads on the free tier, governed by your regional privacy consent preferences. Disabled automatically for GupShupGo Pro members.</li>
+              <li><strong className="font-medium text-ink-high">Google AdMob &amp; UMP Consent (Google LLC)</strong> — Banner, native, interstitial, and optional rewarded ads on the free tier of the Android app, governed by your regional privacy consent preferences. Disabled automatically for GupShupGo Pro members.</li>
+              <li>
+                <strong className="font-medium text-ink-high">Google AdSense &amp; Website Advertising Cookies (Google LLC)</strong> — On the GupShupGo website (<code className="text-12 font-mono">www.gupshupgo.app</code>), third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising at any time by visiting{" "}
+                <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-ink-accent transition-standard hover:underline">
+                  Google Ads Settings
+                </a>{" "}
+                or{" "}
+                <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-ink-accent transition-standard hover:underline">
+                  www.aboutads.info
+                </a>
+                .
+              </li>
               <li><strong className="font-medium text-ink-high">Agora.io</strong> — Encrypted real-time audio, video, and screen-sharing transmission.</li>
               <li><strong className="font-medium text-ink-high">AI Processing Providers</strong> — Used strictly to fulfil explicit Gup AI requests (separate AI thread, Voice Transcription, or Catch-Up summaries) after you grant in-app consent.</li>
               <li>

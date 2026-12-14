@@ -50,6 +50,7 @@ const PublicProfile = () => {
       <SEOHead
         title={`Connect with @${cleanUsername} on GupShupGo`}
         description={`Open GupShupGo to chat, call, or exchange messages securely with @${cleanUsername}.`}
+        noindex
       />
 
       {/* Main Container */}

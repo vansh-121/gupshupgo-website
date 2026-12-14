@@ -3,7 +3,6 @@ import type { KeyboardEvent, MouseEvent, RefObject } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "next-themes";
 import {
-  BookOpen,
   ChevronDown,
   Crown,
   Heart,
@@ -11,6 +10,7 @@ import {
   LifeBuoy,
   Mail,
   Menu,
+  Wrench,
   X,
 } from "lucide-react";
 
@@ -49,7 +49,7 @@ const MOBILE_PANEL_ID = "site-header-mobile-nav";
  * total on desktop) so the floating pill stays sleek, scannable, and balanced
  * instead of listing every homepage sub-section.
  */
-const DESKTOP_SECTION_IDS: readonly SectionId[] = ["features", "privacy"];
+const DESKTOP_SECTION_IDS: readonly SectionId[] = ["features"];
 
 const DESKTOP_SECTIONS: readonly SectionMeta[] = DESKTOP_SECTION_IDS.map((id) =>
   NAV_SECTIONS.find((section) => section.id === id),
@@ -61,17 +61,17 @@ interface ResourceNavItem {
   readonly label: string;
   readonly description: string;
   readonly to: string;
-  readonly Icon: typeof BookOpen;
+  readonly Icon: typeof Wrench;
   readonly match: (pathname: string) => boolean;
 }
 
 const RESOURCE_LINKS: readonly ResourceNavItem[] = [
   {
-    label: "Blog & Guides",
-    description: "Privacy guides, mesh tips & updates",
-    to: "/blog",
-    Icon: BookOpen,
-    match: (pathname) => pathname.startsWith("/blog"),
+    label: "Free Privacy Tools",
+    description: "Audit, PIN check & call data",
+    to: "/tools",
+    Icon: Wrench,
+    match: (pathname) => pathname === "/tools",
   },
   {
     label: "FAQ",
@@ -460,6 +460,7 @@ export default function SiteHeader() {
   const isProRoute = location.pathname === "/pro";
   const isCompareRoute =
     location.pathname === "/compare" || location.pathname.startsWith("/gupshupgo-vs-");
+  const isBlogRoute = location.pathname.startsWith("/blog");
   const isResourceRoute = RESOURCE_LINKS.some((item) => item.match(location.pathname));
 
   return (
@@ -566,6 +567,15 @@ export default function SiteHeader() {
                 className={cn(linkClasses, isCompareRoute && ACTIVE_CLASSES[foreground])}
               >
                 Compare
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/blog"
+                aria-current={isBlogRoute ? "page" : undefined}
+                className={cn(linkClasses, isBlogRoute && ACTIVE_CLASSES[foreground])}
+              >
+                Blog
               </Link>
             </li>
             <li className="relative">
@@ -721,6 +731,20 @@ export default function SiteHeader() {
                   )}
                 >
                   Compare
+                </Link>
+              </li>
+              <li key="blog-mobile">
+                <Link
+                  to="/blog"
+                  onClick={() => mobileMenu.close(false)}
+                  aria-current={isBlogRoute ? "page" : undefined}
+                  className={cn(
+                    linkClasses,
+                    "w-full",
+                    isBlogRoute && ACTIVE_CLASSES[foreground],
+                  )}
+                >
+                  Blog
                 </Link>
               </li>
               <li aria-hidden="true" className="my-4px h-px w-full bg-hairline-12" />

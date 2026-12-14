@@ -1,6 +1,9 @@
-# Allow all crawlers
+# Allow all crawlers on content routes; block thin app-redirect routes
 User-agent: *
 Allow: /
+Disallow: /u/
+Disallow: /open/
+Disallow: /api/
 
 # AI Crawlers - Explicitly Allowed
 User-agent: GPTBot
