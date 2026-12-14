@@ -39,7 +39,7 @@ export default function BlogBreadcrumbs({ items }: BlogBreadcrumbsProps) {
               ) : (
                 <span
                   aria-current={isLast ? "page" : undefined}
-                  className={isLast ? "font-medium text-ink-high line-clamp-1 max-w-[280px] sm:max-w-[400px]" : ""}
+                  className={isLast ? "font-medium text-ink-high line-clamp-1 max-w-[200px] bp480:max-w-[280px] sm:max-w-[400px]" : ""}
                 >
                   {item.label}
                 </span>

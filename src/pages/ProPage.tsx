@@ -412,7 +412,7 @@ export default function ProPage() {
       >
         <PageContainer
           pagePadding={false}
-          innerClassName="grid gap-40px lg:grid-cols-[1fr_1.5fr] lg:gap-64px"
+          innerClassName="grid gap-40px lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-64px"
         >
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Pill tint="soft">Frequently Asked Questions</Pill>

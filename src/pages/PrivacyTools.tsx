@@ -602,8 +602,8 @@ export default function PrivacyTools() {
               </p>
             </div>
 
-            <div className="mt-24px grid gap-20px bp810:grid-cols-[1.2fr_1fr]">
-              <div>
+            <div className="mt-24px grid gap-20px bp810:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+              <div className="min-w-0">
                 <label
                   htmlFor="secret-strength-input"
                   className="block text-14 font-medium leading-130 text-ink-high"
@@ -620,7 +620,7 @@ export default function PrivacyTools() {
                     value={secretInput}
                     onChange={(e) => setSecretInput(e.target.value)}
                     placeholder="e.g. 849201 or amber-falcon-cedar-42"
-                    className="h-11 min-w-[200px] flex-1 rounded-8 bg-layer-0 px-16px text-14 text-ink-high shadow-hairline-12 focus:outline-none focus:ring-2 focus:ring-brand/40"
+                    className="h-11 w-full min-w-0 flex-1 rounded-8 bg-layer-0 px-16px text-14 text-ink-high shadow-hairline-12 focus:outline-none focus:ring-2 focus:ring-brand/40 sm:w-auto sm:min-w-[200px]"
                   />
                   <button
                     type="button"
@@ -722,8 +722,8 @@ export default function PrivacyTools() {
               </p>
             </div>
 
-            <div className="mt-24px grid gap-20px bp810:grid-cols-[1.2fr_1fr]">
-              <div className="space-y-16px">
+            <div className="mt-24px grid gap-20px bp810:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+              <div className="min-w-0 space-y-16px">
                 <div>
                   <label
                     htmlFor="call-mode-select"

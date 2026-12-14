@@ -149,7 +149,7 @@ export default function ComparisonPage({ comparison }: { comparison: Comparison 
               aria-hidden="true"
             />
 
-            <div className="relative grid gap-24px md:grid-cols-[1fr_auto_1fr] md:items-center">
+            <div className="relative grid gap-24px md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">
               {/* Left Column: GupShupGo */}
               <div className="flex flex-col justify-between rounded-16 border border-brand/20 bg-brand/[0.04] p-24px transition-standard hover:border-brand/40 dark:bg-brand/[0.08]">
                 <div className="flex items-center gap-16px mb-16px">
@@ -478,7 +478,7 @@ export default function ComparisonPage({ comparison }: { comparison: Comparison 
 
         {/* Narrative Section with Right-Side Photo Showcase */}
         <section aria-labelledby="comparison-narrative-heading" className="mt-64px">
-          <div className="grid gap-32px rounded-24 bg-layer-1 p-24px sm:p-36px lg:p-40px shadow-hairline-12-elevated border border-hairline-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="grid gap-32px rounded-24 bg-layer-1 p-24px sm:p-36px lg:p-40px shadow-hairline-12-elevated border border-hairline-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
             {/* Left: Narrative copy */}
             <div>
               <div className="inline-flex items-center gap-6px text-12 font-medium text-brand dark:text-emerald-400 mb-10px">

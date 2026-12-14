@@ -464,7 +464,7 @@ export default function SiteHeader() {
   const isResourceRoute = RESOURCE_LINKS.some((item) => item.match(location.pathname));
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-12px z-50 px-20px bp810:top-16px bp810:px-36px">
+    <header className="pointer-events-none fixed inset-x-0 top-12px z-50 px-12px bp480:px-20px bp810:top-16px bp810:px-36px">
       <div
         ref={navRef}
         style={{ backgroundColor: PILL_BACKGROUND }}
@@ -687,7 +687,10 @@ export default function SiteHeader() {
             ref={mobileMenu.panelRef}
             hidden={!mobileMenu.isOpen}
             onKeyDown={mobileMenu.onKeyDown}
-            className={cn(PANEL_BASE, "left-0 right-0 top-[calc(100%+12px)] bp1024:hidden")}
+            className={cn(
+              PANEL_BASE,
+              "left-0 right-0 top-[calc(100%+12px)] max-h-[calc(100dvh-88px)] overflow-y-auto bp1024:hidden",
+            )}
 
           >
             <ul aria-label="Main navigation" className="flex flex-col gap-2px">

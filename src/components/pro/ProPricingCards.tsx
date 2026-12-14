@@ -122,7 +122,7 @@ export default function ProPricingCards({
           </span>
         </p>
 
-        <div className="flex items-center gap-8px">
+        <div className="flex flex-wrap items-center gap-8px">
           {isManual ? (
             <button
               type="button"
@@ -132,7 +132,7 @@ export default function ProPricingCards({
               Auto-detect
             </button>
           ) : null}
-          <label className="inline-flex items-center gap-8px text-13 text-ink-secondary">
+          <label className="inline-flex min-w-0 items-center gap-8px text-13 text-ink-secondary">
             <span className="sr-only">Select country or region for pricing</span>
             <select
               data-testid="pricing-region-select"
@@ -140,7 +140,7 @@ export default function ProPricingCards({
               value={region}
               onChange={(e) => setRegion(e.target.value)}
               className={cn(
-                "h-9 max-w-[220px] cursor-pointer rounded-8 px-12px text-13 font-medium leading-100 text-ink-high shadow-hairline-12 transition-standard focus:outline-none focus:ring-2 focus:ring-brand/40",
+                "h-9 w-full max-w-[220px] min-w-0 cursor-pointer rounded-8 px-12px text-13 font-medium leading-100 text-ink-high shadow-hairline-12 transition-standard focus:outline-none focus:ring-2 focus:ring-brand/40",
                 cardSurface,
               )}
             >
@@ -363,7 +363,7 @@ export default function ProPricingCards({
                 key={plan.id}
                 data-testid={`pro-plan-${plan.id}`}
                 className={cn(
-                  "flex flex-col rounded-8 p-16px shadow-hairline-12",
+                  "flex min-w-0 flex-col rounded-8 p-16px shadow-hairline-12",
                   plan.highlight ? "bg-pill-soft/60 ring-1 ring-brand/30" : "bg-layer-1",
                 )}
               >
@@ -380,12 +380,14 @@ export default function ProPricingCards({
                   </span>
                 </div>
 
-                <p className="mt-12px whitespace-nowrap text-14 font-medium leading-130 text-ink-high">
+                <p className="mt-12px truncate text-14 font-medium leading-130 text-ink-high">
                   {plan.name}
                 </p>
 
-                <p className="mt-8px flex items-baseline gap-4px whitespace-nowrap tabular-nums">
-                  <span className="text-21 font-medium leading-110 text-ink-high">{price}</span>
+                <p className="mt-8px flex flex-wrap items-baseline gap-x-4px gap-y-2px tabular-nums">
+                  <span className="text-19 font-medium leading-110 text-ink-high bp1024:text-21">
+                    {price}
+                  </span>
                   <span className="text-12 leading-130 text-ink-secondary">{suffix}</span>
                 </p>
 
