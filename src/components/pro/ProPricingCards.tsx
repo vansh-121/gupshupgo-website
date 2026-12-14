@@ -95,13 +95,13 @@ export default function ProPricingCards({
   const planPriceFor = (id: ProPlanOption["id"]): { price: string; suffix: string } => {
     switch (id) {
       case "weekly":
-        return { price: formatPrice(pricing.weekly), suffix: "/ week" };
+        return { price: formatPrice(pricing.weekly), suffix: "/ wk" };
       case "monthly":
-        return { price: formatPrice(pricing.monthly), suffix: "/ month" };
+        return { price: formatPrice(pricing.monthly), suffix: "/ mo" };
       case "yearly":
-        return { price: formatPrice(pricing.yearly), suffix: "/ year" };
+        return { price: formatPrice(pricing.yearly), suffix: "/ yr" };
       case "lifetime":
-        return { price: formatPrice(pricing.lifetime), suffix: "one-time" };
+        return { price: formatPrice(pricing.lifetime), suffix: "once" };
     }
   };
 
@@ -363,25 +363,33 @@ export default function ProPricingCards({
                 key={plan.id}
                 data-testid={`pro-plan-${plan.id}`}
                 className={cn(
-                  "flex flex-col justify-between gap-12px rounded-8 p-16px shadow-hairline-12",
+                  "flex flex-col rounded-8 p-16px shadow-hairline-12",
                   plan.highlight ? "bg-pill-soft/60 ring-1 ring-brand/30" : "bg-layer-1",
                 )}
               >
-                <div className="flex flex-wrap items-center justify-between gap-8px">
-                  <span className="text-14 font-medium leading-130 text-ink-high">{plan.name}</span>
-                  {badgeText ? (
-                    <span className="shrink-0 rounded-pill bg-pill-soft px-8px py-4px text-11 font-medium leading-100 text-pill-soft-fg">
-                      {badgeText}
-                    </span>
-                  ) : null}
+                <div className="flex items-center">
+                  <span
+                    className={cn(
+                      "inline-flex rounded-pill px-8px py-4px text-11 font-medium leading-100",
+                      plan.highlight
+                        ? "bg-pill-soft text-pill-soft-fg"
+                        : "bg-layer-2 text-ink-secondary",
+                    )}
+                  >
+                    {badgeText}
+                  </span>
                 </div>
-                <div>
-                  <p className="flex flex-wrap items-baseline gap-4px">
-                    <span className="text-21 font-medium leading-110 text-ink-high">{price}</span>
-                    <span className="text-12 leading-130 text-ink-secondary">{suffix}</span>
-                  </p>
-                  <p className="mt-6px text-12 leading-140 text-ink-secondary">{plan.cadence}</p>
-                </div>
+
+                <p className="mt-12px whitespace-nowrap text-14 font-medium leading-130 text-ink-high">
+                  {plan.name}
+                </p>
+
+                <p className="mt-8px flex items-baseline gap-4px whitespace-nowrap tabular-nums">
+                  <span className="text-21 font-medium leading-110 text-ink-high">{price}</span>
+                  <span className="text-12 leading-130 text-ink-secondary">{suffix}</span>
+                </p>
+
+                <p className="mt-8px text-12 leading-130 text-ink-secondary">{plan.cadence}</p>
               </div>
             );
           })}
