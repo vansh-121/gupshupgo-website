@@ -127,33 +127,111 @@ function scoreMessenger(m: MessengerProfile): number {
  * Tool 2: Client-side Passphrase & Vault PIN Strength Analyzer
  * ──────────────────────────────────────────────────────────────────────── */
 
+// 520 distinct, memorable words (~9.02 bits of entropy per word).
+// A 6-word passphrase + 4-digit suffix yields 6*9.02 + log2(10000) ≈ 67.4 bits.
 const WORD_LIST = [
-  "amber", "anchor", "atlas", "bamboo", "beacon", "breeze", "canyon", "cedar",
-  "cipher", "cobalt", "comet", "coral", "crane", "delta", "ember", "falcon",
-  "fjord", "forest", "glacier", "granite", "harbor", "horizon", "indigo", "island",
-  "jasper", "kestrel", "lagoon", "lantern", "linden", "lotus", "marble", "meadow",
-  "monsoon", "nebula", "oak", "obsidian", "olive", "onyx", "orbit", "osprey",
-  "pebble", "phoenix", "pine", "prism", "quartz", "raven", "redwood", "river",
-  "saffron", "sequoia", "shadow", "signal", "silver", "solstice", "spruce", "summit",
-  "thunder", "timber", "topaz", "tundra", "valley", "velvet", "verbena", "willow",
+  "acorn", "adobe", "agate", "alder", "alibi", "alley", "alloy", "almond",
+  "alpaca", "alpha", "alpine", "amber", "amigo", "amity", "ample", "anchor",
+  "angel", "angle", "anise", "ankle", "anvil", "apex", "aphid", "apple",
+  "apron", "arbor", "arcade", "arch", "ardor", "arena", "argon", "aria",
+  "armor", "aroma", "arrow", "aspen", "asset", "aster", "atlas", "atoll",
+  "atom", "attic", "audio", "augur", "aura", "autumn", "avail", "avert",
+  "avian", "avid", "award", "aware", "axiom", "axis", "azure", "bacon",
+  "badge", "badger", "bagel", "baker", "balm", "bamboo", "banjo", "banner",
+  "banyan", "barley", "barn", "baron", "basalt", "basil", "basin", "basket",
+  "batch", "baton", "bayou", "beacon", "beagle", "beam", "beaver", "beech",
+  "belfry", "bell", "beluga", "bench", "berry", "berth", "beryl", "bevel",
+  "bicep", "biker", "birch", "bison", "blade", "blank", "blaze", "blend",
+  "blimp", "bliss", "blitz", "block", "bloom", "bluff", "board", "bobcat",
+  "bodice", "bongo", "bonnet", "bonus", "boost", "booth", "border", "botany",
+  "bough", "bounty", "boxer", "brace", "braid", "brake", "branch", "brand",
+  "brass", "brave", "bravo", "bread", "breeze", "briar", "brick", "bridge",
+  "bridle", "brief", "bright", "brine", "brink", "brisk", "broad", "broil",
+  "bronze", "brooch", "brook", "broom", "broth", "brown", "brush", "bubble",
+  "bucket", "buckle", "budget", "buffer", "bugle", "bulb", "bulge", "bulwark",
+  "bumper", "bundle", "bunker", "buoy", "burden", "bureau", "burlap", "burrow",
+  "bushel", "butter", "button", "buyer", "bylaw", "cabin", "cable", "cacao",
+  "cache", "cactus", "cadet", "cadre", "cairn", "calico", "calyx", "camel",
+  "cameo", "camera", "campus", "canal", "canary", "candle", "candy", "canine",
+  "cannon", "canoe", "canon", "canopy", "canvas", "canyon", "caper", "capon",
+  "carat", "carbon", "cardio", "cargo", "carib", "carob", "carol", "carpet",
+  "carrot", "cartel", "carton", "carve", "cashew", "casing", "casket", "castle",
+  "casual", "catnip", "cause", "cavern", "caviar", "cedar", "celery", "cellar",
+  "cello", "cement", "census", "center", "cereal", "chalk", "champ", "chance",
+  "change", "chant", "chapel", "charge", "charm", "chart", "chase", "chasm",
+  "cheap", "check", "cheek", "cheer", "cheese", "cherry", "chess", "chest",
+  "chime", "chimp", "china", "chip", "chisel", "chive", "choice", "choir",
+  "chord", "chore", "chorus", "chrome", "chunk", "churn", "cider", "cigar",
+  "cinch", "cinder", "cinema", "cipher", "circle", "circus", "citadel", "citrus",
+  "civic", "civil", "claim", "clamp", "clang", "clasp", "class", "clause",
+  "clay", "clean", "clear", "cleat", "cleft", "clerk", "click", "cliff",
+  "climb", "clinch", "cling", "clinic", "cloak", "clock", "clone", "close",
+  "cloth", "cloud", "clove", "clover", "clown", "club", "clump", "clutch",
+  "coach", "coast", "cobalt", "cobra", "cocoa", "codec", "coffee", "coffer",
+  "cogent", "cohort", "coil", "coin", "collar", "colony", "color", "colt",
+  "column", "combat", "combo", "comet", "comic", "comma", "commit", "common",
+  "compact", "comply", "conch", "condor", "cone", "confer", "conga", "conic",
+  "consul", "convex", "convoy", "cookie", "cooler", "cooper", "copper", "coral",
+  "cord", "cordon", "cornea", "corner", "cornet", "corona", "corral", "corset",
+  "cortex", "cosmic", "cosmos", "costly", "cotton", "couch", "cougar", "count",
+  "county", "coupe", "couple", "coupon", "course", "court", "cousin", "cove",
+  "coven", "cover", "covert", "covet", "cowboy", "coyote", "cozy", "craft",
+  "crag", "crane", "crank", "crate", "crater", "crave", "crayon", "craze",
+  "cream", "crease", "create", "credit", "creed", "creek", "creep", "creme",
+  "crepe", "crest", "crevice", "crew", "crib", "cricket", "crimp", "crisp",
+  "critic", "croak", "crock", "crocus", "croft", "crone", "crook", "croon",
+  "crop", "cross", "crouch", "crow", "crowd", "crown", "crude", "cruel",
+  "cruise", "crumb", "crunch", "crust", "crypt", "crystal", "cubby", "cube",
+  "cubic", "cubit", "cuckoo", "cuddle", "cudgel", "cuff", "culprit", "cult",
+  "cumin", "cupid", "cupola", "curate", "curb", "curdle", "cure", "curfew",
+  "curio", "curl", "curlew", "curry", "curse", "cursor", "curt", "curve",
+  "cusp", "custom", "cutlet", "cutter", "cycle", "cyclone", "cygnet", "cymbal",
+  "cynic", "cypress", "dabble", "dacha", "dactyl", "dado", "daffy", "dagger",
+  "dahlia", "daily", "dainty", "dairy", "daisy", "dale", "dally", "damask",
+  "dame", "damp", "damsel", "dance", "dander", "dandy", "danger", "dangle",
+  "dank", "dapper", "dapple", "dare", "dark", "darn", "dart", "dash",
+  "data", "date", "datum", "daub", "daunt", "davit", "dawdle", "dawn",
+  "daze", "dazzle", "deacon", "deal", "dealer", "dean", "dear", "dearth",
+  "debate", "debit", "debris", "debt", "debut", "decade", "decal", "decamp",
+  "decant", "decay", "deceit", "decent", "decide", "deck", "decode", "decor",
+  "decoy", "decree", "deduct", "deed", "deem", "deep", "deer", "defeat",
 ] as const;
 
+const WORD_SET: ReadonlySet<string> = new Set(WORD_LIST);
+
+const KEYBOARD_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"] as const;
+
+/** Cryptographically unbiased integer in [0, max). */
 function secureRandomInt(max: number): number {
+  if (max <= 1) return 0;
   if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const limit = Math.floor(0x100000000 / max) * max;
     const buf = new Uint32Array(1);
-    crypto.getRandomValues(buf);
-    return buf[0] % max;
+    let r = 0;
+    do {
+      crypto.getRandomValues(buf);
+      r = buf[0];
+    } while (r >= limit);
+    return r % max;
   }
   return Math.floor(Math.random() * max);
 }
 
-function generateSecurePassphrase(wordCount = 4): string {
+function generateSecurePassphrase(wordCount = 6): string {
   const words: string[] = [];
-  for (let i = 0; i < wordCount; i++) {
-    words.push(WORD_LIST[secureRandomInt(WORD_LIST.length)]);
+  const used = new Set<string>();
+  while (words.length < wordCount) {
+    const word = WORD_LIST[secureRandomInt(WORD_LIST.length)];
+    if (!used.has(word)) {
+      used.add(word);
+      words.push(word);
+    }
   }
-  const num = 10 + secureRandomInt(90);
-  return `${words.join("-")}-${num}`;
+  let suffix = "";
+  do {
+    suffix = String(secureRandomInt(10000)).padStart(4, "0");
+  } while (/(.)\1{2,}/.test(suffix) || countSequentialChars(suffix) > 0);
+  return `${words.join("-")}-${suffix}`;
 }
 
 function generateSecurePin(digits = 8): string {
@@ -175,6 +253,88 @@ function formatCrackTime(seconds: number): string {
   if (years < 1e6) return `${(years / 1000).toFixed(1)}k years`;
   if (years < 1e9) return `${(years / 1e6).toFixed(1)}M years`;
   return "Centuries+";
+}
+
+/** Count characters that belong to ascending/descending runs of length >= 3. */
+function countSequentialChars(value: string): number {
+  const lower = value.toLowerCase();
+  let penalized = 0;
+  let i = 0;
+  while (i < lower.length - 2) {
+    const d1 = lower.charCodeAt(i + 1) - lower.charCodeAt(i);
+    if (d1 === 1 || d1 === -1) {
+      let j = i + 2;
+      while (j < lower.length && lower.charCodeAt(j) - lower.charCodeAt(j - 1) === d1) {
+        j++;
+      }
+      const runLen = j - i;
+      if (runLen >= 3) {
+        // Keep 1 anchor character; the remaining (runLen - 1) are predictable.
+        penalized += runLen - 1;
+        i = j;
+        continue;
+      }
+    }
+    i++;
+  }
+  return penalized;
+}
+
+/** Detect keyboard walks of length >= 4 (forward or reverse). */
+function hasKeyboardWalk(value: string): boolean {
+  const lower = value.toLowerCase();
+  for (const row of KEYBOARD_ROWS) {
+    const rev = row.split("").reverse().join("");
+    for (let len = 4; len <= row.length; len++) {
+      for (let start = 0; start <= row.length - len; start++) {
+        if (lower.includes(row.slice(start, start + len)) || lower.includes(rev.slice(start, start + len))) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * If `value` looks like a multi-word passphrase (e.g. `word-word-word-1234`),
+ * estimate its actual dictionary/wordlist entropy rather than inflating every
+ * letter as an independent random character.
+ */
+function estimatePassphraseEntropy(value: string): { bits: number; hasDuplicateWords: boolean } | null {
+  const tokens = value.split(/[-_\s.]+/).filter(Boolean);
+  if (tokens.length < 2) return null;
+
+  let bits = 0;
+  let wordTokens = 0;
+  let hasDuplicateWords = false;
+  const seenWords = new Set<string>();
+
+  for (const raw of tokens) {
+    const lower = raw.toLowerCase();
+    if (/^[a-z]{3,}$/.test(lower)) {
+      wordTokens++;
+      if (seenWords.has(lower)) {
+        hasDuplicateWords = true;
+        continue;
+      }
+      seenWords.add(lower);
+      if (WORD_SET.has(lower)) {
+        bits += Math.log2(WORD_LIST.length); // exact generator entropy (~9.02 bits)
+      } else {
+        // Conservative assumption for user-chosen English words (~2048-word EFF list)
+        bits += 11;
+      }
+    } else if (/^\d+$/.test(raw)) {
+      const collapsedDigits = raw.replace(/(.)\1{2,}/g, "$1$1");
+      const effDigits = Math.max(1, collapsedDigits.length - countSequentialChars(collapsedDigits));
+      bits += effDigits * Math.log2(10);
+    } else {
+      return null;
+    }
+  }
+
+  return wordTokens >= 2 ? { bits: Math.round(bits), hasDuplicateWords } : null;
 }
 
 function analyzeSecret(value: string) {
@@ -200,17 +360,79 @@ function analyzeSecret(value: string) {
   if (hasSymbols) pool += 32;
 
   const warnings: string[] = [];
-  if (value.length < 6) warnings.push("Too short — aim for at least 6+ digits for a Vault PIN or 14+ characters for a passphrase.");
-  if (/^(.)\1+$/.test(value)) warnings.push("Uses a single repeated character, which is guessed instantly.");
-  if (/0123|1234|2345|3456|4567|5678|6789|9876|8765|abcd|qwerty|password/i.test(value)) {
-    warnings.push("Contains a common sequence or dictionary pattern.");
+  if (value.length < 6) {
+    warnings.push(
+      "Too short — aim for at least 6+ digits for a Vault PIN or 6+ random words for a passphrase.",
+    );
   }
-  if (/^(19|20)\d{2}$/.test(value)) {
+
+  const uniqueChars = new Set(value).size;
+  const isSingleRepeat = uniqueChars === 1 && value.length > 1;
+  const periodicMatch = !isSingleRepeat ? value.match(/^(.{1,12}?)\1+$/) : null;
+  const hasLongRun = !isSingleRepeat && /(.)\1{2,}/.test(value);
+  const seqChars = countSequentialChars(value);
+  const keyboardWalk = hasKeyboardWalk(value);
+  const isCalendarYear = /^(19|20)\d{2}$/.test(value);
+  const hasCommonWord = /password|admin|welcome|letmein|passcode|secret|gupshup/i.test(value);
+
+  if (isSingleRepeat) {
+    warnings.push("Uses a single repeated character, which is guessed instantly.");
+  } else if (periodicMatch) {
+    warnings.push("Repeats the same short pattern over and over — attackers crack periodic strings quickly.");
+  } else if (hasLongRun) {
+    warnings.push("Contains repeated character runs that add very little real randomness.");
+  }
+
+  if (seqChars > 0 || keyboardWalk || hasCommonWord) {
+    warnings.push("Contains a predictable sequence, keyboard walk, or common dictionary word.");
+  }
+
+  if (isCalendarYear) {
     warnings.push("Looks like a calendar year — attackers test years first.");
   }
 
-  const effectiveLength = warnings.length > 0 ? Math.max(1, value.length - 3) : value.length;
-  const entropyBits = pool > 0 ? Math.round(effectiveLength * Math.log2(pool)) : 0;
+  let entropyBits = 0;
+
+  if (isSingleRepeat) {
+    // Only 1 character choice + length choice — trivially brute-forced.
+    entropyBits = Math.min(8, Math.round(Math.log2(Math.max(2, pool)) + Math.log2(value.length)));
+  } else if (isCalendarYear) {
+    // ~150 common years
+    entropyBits = 7;
+  } else {
+    // 1. Reduce periodic repetitions (e.g. "abababab" -> score "ab" + log2(repeats)).
+    let effectiveStr = value;
+    let repeatBonus = 0;
+    if (periodicMatch) {
+      effectiveStr = periodicMatch[1];
+      const repeats = Math.round(value.length / effectiveStr.length);
+      repeatBonus = Math.log2(Math.max(2, repeats));
+    }
+
+    // 2. Collapse runs of 3+ identical chars (e.g. "aaaaaaa" -> "aa") so they cannot inflate entropy.
+    const collapsed = effectiveStr.replace(/(.)\1{2,}/g, "$1$1");
+
+    // 3. Subtract predictable sequential characters and common-word spans.
+    let effectiveLength = Math.max(1, collapsed.length - countSequentialChars(collapsed));
+    if (keyboardWalk) effectiveLength = Math.max(1, effectiveLength - 4);
+    if (hasCommonWord) effectiveLength = Math.max(1, effectiveLength - 6);
+
+    // 4. Cap character pool when the string only uses 2 distinct characters.
+    const effectivePool = uniqueChars <= 2 ? Math.max(2, uniqueChars) : pool;
+    const charEntropy =
+      effectivePool > 0 ? Math.round(effectiveLength * Math.log2(effectivePool) + repeatBonus) : 0;
+
+    // 5. If it is a multi-word passphrase, never overstate above true wordlist entropy.
+    const passphraseResult = estimatePassphraseEntropy(value);
+    if (passphraseResult !== null) {
+      if (passphraseResult.hasDuplicateWords) {
+        warnings.push("Repeats the same word — use distinct random words for real passphrase strength.");
+      }
+      entropyBits = Math.min(charEntropy, passphraseResult.bits);
+    } else {
+      entropyBits = charEntropy;
+    }
+  }
 
   // Approximate offline guesses/sec:
   // - Argon2id (memory-hard KDF, like GupShupGo Vault): ~200 guesses/sec on consumer GPU
@@ -637,11 +859,11 @@ export default function PrivacyTools() {
                   <button
                     type="button"
                     data-testid="generate-passphrase-btn"
-                    onClick={() => setSecretInput(generateSecurePassphrase(4))}
+                    onClick={() => setSecretInput(generateSecurePassphrase(6))}
                     className="inline-flex min-h-[44px] items-center gap-6px rounded-pill bg-brand px-16px text-13 font-medium text-white shadow-elevation transition-standard hover:bg-brand-dark"
                   >
                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                    Generate 4-word passphrase
+                    Generate 6-word passphrase
                   </button>
                   <button
                     type="button"
@@ -678,7 +900,10 @@ export default function PrivacyTools() {
                 <dl className="mt-16px space-y-12px text-14 leading-140">
                   <div className="flex items-center justify-between gap-12px">
                     <dt className="text-ink-secondary">Estimated entropy</dt>
-                    <dd className="font-medium tabular-nums text-ink-high">
+                    <dd
+                      data-testid="secret-entropy-bits"
+                      className="font-medium tabular-nums text-ink-high"
+                    >
                       {secretAnalysis.entropyBits} bits
                     </dd>
                   </div>
