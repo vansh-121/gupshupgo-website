@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Search, BookOpen } from "lucide-react";
 
 import SiteShell from "@/components/layout/SiteShell";
+import PageContainer from "@/components/layout/PageContainer";
 import SEOHead from "@/components/seo/SEOHead";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 import BlogCard from "@/components/blog/BlogCard";
@@ -98,7 +99,7 @@ export default function BlogIndex() {
         jsonLd={collectionSchema}
       />
 
-      <div className="mx-auto w-full max-w-[1199px] px-20px pt-[88px] pb-72px bp810:px-36px bp810:pt-[104px] bp810:pb-120px">
+      <PageContainer>
         <BlogBreadcrumbs items={[{ label: "Blog" }]} />
 
         {/* Header Hero — Medium/Editorial publication style */}
@@ -227,7 +228,7 @@ export default function BlogIndex() {
 
         {/* Contextual App CTA Banner */}
         <BlogCTA />
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 }

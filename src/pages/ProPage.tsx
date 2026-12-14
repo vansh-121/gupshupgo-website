@@ -17,6 +17,7 @@ import {
 
 import DownloadButton from "@/components/DownloadButton";
 import Pill from "@/components/Pill";
+import PageContainer from "@/components/layout/PageContainer";
 import SiteShell from "@/components/layout/SiteShell";
 import { MEASURE_CLASSES } from "@/components/Section";
 import SEOHead from "@/components/seo/SEOHead";
@@ -177,11 +178,11 @@ export default function ProPage() {
         jsonLd={jsonLd}
       />
 
-      {/* ── Page Hero ──────────────────────────────────────────────────── */}
-      <section className="bg-layer-0 px-20px pb-48px pt-96px bp810:px-36px bp810:pb-64px bp810:pt-128px">
-        <div className="mx-auto w-full max-w-[1199px]">
-          <nav aria-label="Breadcrumb" className="mb-24px">
-            <ol className="flex flex-wrap items-center gap-8px text-14 leading-140 text-ink-secondary">
+      {/* ── Page Hero (Locksy-style centered hero) ─────────────────────── */}
+      <section className="bg-layer-0 pb-48px pt-96px bp810:pb-64px bp810:pt-128px">
+        <PageContainer pagePadding={false}>
+          <nav aria-label="Breadcrumb" className="mb-24px flex justify-center">
+            <ol className="flex flex-wrap items-center justify-center gap-8px text-14 leading-140 text-ink-secondary">
               <li>
                 <Link to="/" className="transition-standard hover:text-ink-high">
                   Home
@@ -194,20 +195,20 @@ export default function ProPage() {
             </ol>
           </nav>
 
-          <div className="max-w-[760px]">
+          <div className="mx-auto max-w-[760px] text-center">
             <Pill tint="soft">Google Play Billing · Free Trial + Founder Lifetime</Pill>
             <h1 className="mt-20px text-h1-xs font-medium text-ink-high bp480:text-h1-sm bp810:text-h1">
               Simple, Honest Plans.{" "}
               <span className="text-ink-accent">Free Core Forever.</span>
             </h1>
-            <p className={cn(MEASURE_CLASSES[644], "mt-20px text-lead text-ink-secondary")}>
+            <p className={cn(MEASURE_CLASSES[644], "mx-auto mt-20px text-lead text-ink-secondary")}>
               Get end-to-end encrypted messaging, HD calls, offline Bluetooth mesh, and the Secret
               Vault free forever. Upgrade to GupShupGo Pro inside the app — Weekly, Monthly, Yearly
               with a free trial, or a one-time Founder Lifetime pass — to go 100% ad-free and unlock
               every limit.
             </p>
 
-            <div className="mt-28px flex flex-wrap items-center gap-x-24px gap-y-12px text-14 leading-140 text-ink-high">
+            <div className="mt-28px flex flex-wrap items-center justify-center gap-x-24px gap-y-12px text-14 leading-140 text-ink-high">
               <span className="inline-flex items-center gap-8px">
                 <Crown className="h-4 w-4 text-ink-accent" aria-hidden="true" />
                 100% Ad-Free Experience
@@ -222,20 +223,22 @@ export default function ProPage() {
               </span>
             </div>
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* ── Side-by-Side Pricing Cards + Add-Ons ───────────────────────── */}
-      <section aria-labelledby="pro-plans-heading" className="bg-layer-1 px-20px py-64px bp810:px-36px bp810:py-80px">
-        <h2 id="pro-plans-heading" className="sr-only">
-          Free Core vs GupShupGo Pro plans
-        </h2>
-        <ProPricingCards onProPage cardSurface="bg-layer-0" />
+      <section aria-labelledby="pro-plans-heading" className="bg-layer-1 py-64px bp810:py-80px">
+        <PageContainer pagePadding={false}>
+          <h2 id="pro-plans-heading" className="sr-only">
+            Free Core vs GupShupGo Pro plans
+          </h2>
+          <ProPricingCards onProPage cardSurface="bg-layer-0" />
+        </PageContainer>
       </section>
 
       {/* ── 4-Card Trust & Guarantees Strip ────────────────────────────── */}
-      <section aria-labelledby="pro-trust-heading" className="bg-layer-0 px-20px py-64px bp810:px-36px bp810:py-80px">
-        <div className="mx-auto w-full max-w-[1199px]">
+      <section aria-labelledby="pro-trust-heading" className="bg-layer-0 py-64px bp810:py-80px">
+        <PageContainer pagePadding={false}>
           <h2 id="pro-trust-heading" className="sr-only">
             Why upgrade to GupShupGo Pro
           </h2>
@@ -256,16 +259,16 @@ export default function ProPage() {
               </div>
             ))}
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* ── Full Categorized Side-by-Side Comparison Matrix ────────────── */}
       <section
         id="compare"
         aria-labelledby="pro-compare-heading"
-        className="bg-layer-1 px-20px py-64px bp810:px-36px bp810:py-96px"
+        className="bg-layer-1 py-64px bp810:py-96px"
       >
-        <div className="mx-auto w-full max-w-[1199px]">
+        <PageContainer pagePadding={false}>
           <div className={cn(MEASURE_CLASSES[644], "mx-auto text-center")}>
             <Pill tint="soft">Side-by-Side Comparison</Pill>
             <h2
@@ -340,15 +343,15 @@ export default function ProPage() {
               </div>
             </div>
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* ── Foundational Privacy Model (What Both Tiers Share) ─────────── */}
       <section
         aria-labelledby="pro-shared-heading"
-        className="bg-layer-0 px-20px py-64px bp810:px-36px bp810:py-96px"
+        className="bg-layer-0 py-64px bp810:py-96px"
       >
-        <div className="mx-auto w-full max-w-[1199px]">
+        <PageContainer pagePadding={false}>
           <div className="rounded-8 bg-layer-1 p-24px shadow-hairline-12-elevated bp810:p-48px">
             <div className="max-w-[680px]">
               <Pill tint="soft">Foundational Privacy Model</Pill>
@@ -398,16 +401,19 @@ export default function ProPage() {
               </Link>
             </div>
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* ── Sticky-Sidebar Pro FAQ ─────────────────────────────────────── */}
       <section
         id="pro-faq"
         aria-labelledby="pro-faq-heading"
-        className="bg-layer-1 px-20px py-64px bp810:px-36px bp810:py-96px"
+        className="bg-layer-1 py-64px bp810:py-96px"
       >
-        <div className="mx-auto grid w-full max-w-[1199px] gap-40px lg:grid-cols-[1fr_1.5fr] lg:gap-64px">
+        <PageContainer
+          pagePadding={false}
+          innerClassName="grid gap-40px lg:grid-cols-[1fr_1.5fr] lg:gap-64px"
+        >
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Pill tint="soft">Frequently Asked Questions</Pill>
             <h2
@@ -442,12 +448,12 @@ export default function ProPage() {
               </details>
             ))}
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* ── Final Conversion CTA ───────────────────────────────────────── */}
-      <section className="bg-layer-0 px-20px py-64px bp810:px-36px bp810:py-96px">
-        <div className="mx-auto w-full max-w-[1040px]">
+      <section className="bg-layer-0 py-64px bp810:py-96px">
+        <PageContainer pagePadding={false}>
           <div className="relative overflow-hidden rounded-8 bg-layer-1 px-24px py-48px text-center shadow-hairline-12-elevated ring-1 ring-brand/30 bp810:px-48px bp810:py-64px">
             <div
               aria-hidden="true"
@@ -481,7 +487,7 @@ export default function ProPage() {
               </p>
             </div>
           </div>
-        </div>
+        </PageContainer>
       </section>
     </SiteShell>
   );

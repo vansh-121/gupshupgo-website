@@ -1,8 +1,8 @@
 import { ArrowLeft, Trash2, AlertTriangle, ShieldCheck, Mail, Clock, Smartphone } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import PageContainer from "@/components/layout/PageContainer";
 import SiteShell from "@/components/layout/SiteShell";
-import { MEASURE_CLASSES } from "@/components/Section";
 import SEOHead from "@/components/seo/SEOHead";
 import { SUPPORT_EMAIL } from "@/config/app";
 
@@ -33,7 +33,7 @@ export default function DeleteAccount() {
         canonicalPath="/delete-account"
       />
 
-      <div className={`mx-auto w-full ${MEASURE_CLASSES[809]} px-20px py-80px bp810:px-36px bp810:py-128px`}>
+      <PageContainer measure={809}>
         <Link
           to="/"
           className="mb-40px inline-flex items-center gap-8px text-14 leading-140 text-ink-secondary transition-standard hover:text-ink-high"
@@ -223,7 +223,7 @@ export default function DeleteAccount() {
           </div>
 
         </div>
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 }

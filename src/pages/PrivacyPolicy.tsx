@@ -1,8 +1,8 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import PageContainer from "@/components/layout/PageContainer";
 import SiteShell from "@/components/layout/SiteShell";
-import { MEASURE_CLASSES } from "@/components/Section";
 import SEOHead from "@/components/seo/SEOHead";
 
 /**
@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
         canonicalPath="/privacy"
       />
 
-      <div className={`mx-auto w-full ${MEASURE_CLASSES[809]} px-20px py-80px bp810:px-36px bp810:py-128px`}>
+      <PageContainer measure={809}>
         <Link
           to="/"
           className="mb-40px inline-flex items-center gap-8px text-14 leading-140 text-ink-secondary transition-standard hover:text-ink-high"
@@ -300,7 +300,7 @@ export default function PrivacyPolicy() {
             </ul>
           </Section>
         </div>
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 }

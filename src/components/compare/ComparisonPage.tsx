@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import SiteShell from "@/components/layout/SiteShell";
+import PageContainer from "@/components/layout/PageContainer";
 import { MEASURE_CLASSES } from "@/components/Section";
 import SEOHead from "@/components/seo/SEOHead";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
@@ -95,7 +96,7 @@ export default function ComparisonPage({ comparison }: { comparison: Comparison 
         jsonLd={comparisonJsonLd(comparison)}
       />
 
-      <div className="mx-auto w-full max-w-[1240px] px-20px py-60px bp810:px-36px bp810:py-96px">
+      <PageContainer>
         {/* Navigation Breadcrumbs & Back Link */}
         <div className="flex flex-wrap items-center justify-between gap-12px mb-32px">
           <BlogBreadcrumbs
@@ -684,7 +685,7 @@ export default function ComparisonPage({ comparison }: { comparison: Comparison 
           title="Try the private messenger that works offline"
           description="Download GupShupGo free on Google Play — Signal-protocol encryption on by default, a built-in Gup AI assistant, and offline Bluetooth mesh chat when there's no signal."
         />
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 }

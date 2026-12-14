@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
+import PageContainer from "@/components/layout/PageContainer";
 import SiteShell from "@/components/layout/SiteShell";
 import { MEASURE_CLASSES } from "@/components/Section";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,11 @@ const NotFound = () => {
         description="Page not found. Return to GupShupGo to discover private messaging, HD calls, and offline nearby chat for Android."
         noindex
       />
-      <div className="mx-auto flex w-full max-w-[1320px] flex-col items-center px-20px py-80px text-center bp810:px-36px bp810:py-128px">
+      <PageContainer
+        pagePadding={false}
+        className="py-80px bp810:py-128px"
+        innerClassName="flex flex-col items-center text-center"
+      >
         <p className="text-12 font-medium uppercase leading-130 tracking-wider text-ink-accent">
           Error 404
         </p>
@@ -62,7 +67,7 @@ const NotFound = () => {
         >
           <Link to="/">Back to home</Link>
         </Button>
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 };

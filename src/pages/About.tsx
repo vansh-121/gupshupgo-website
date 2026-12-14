@@ -12,6 +12,7 @@ import {
   Mail,
 } from "lucide-react";
 
+import PageContainer from "@/components/layout/PageContainer";
 import SiteShell from "@/components/layout/SiteShell";
 import { MEASURE_CLASSES } from "@/components/Section";
 import SEOHead from "@/components/seo/SEOHead";
@@ -56,7 +57,7 @@ export default function About() {
         canonicalPath="/about"
       />
 
-      <div className={`mx-auto w-full ${MEASURE_CLASSES[809]} px-20px py-80px bp810:px-36px bp810:py-128px`}>
+      <PageContainer measure={809}>
         <Link
           to="/"
           className="mb-40px inline-flex items-center gap-8px text-14 leading-140 text-ink-secondary transition-standard hover:text-ink-high"
@@ -193,7 +194,7 @@ export default function About() {
             </p>
           </div>
         </div>
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 }

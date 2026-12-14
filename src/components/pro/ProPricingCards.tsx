@@ -63,7 +63,7 @@ export default function ProPricingCards({
   const totalCount = FREE_CARD_FEATURES.length;
 
   return (
-    <div className={cn("mx-auto w-full max-w-[1040px]", className)}>
+    <div className={cn("mx-auto w-full max-w-[880px]", className)}>
       {/* Unified responsive Free vs Pro comparison container */}
       <div
         data-testid="pro-comparison-container"
@@ -76,7 +76,7 @@ export default function ProPricingCards({
           {/* Free card */}
           <div
             data-testid="pro-card-free"
-            className="flex flex-col border-b border-hairline-divider p-24px bp810:border-b-0 bp810:border-r bp810:p-36px"
+            className="flex flex-col border-b border-hairline-divider p-24px bp810:border-b-0 bp810:border-r bp810:p-28px"
           >
             <div className="flex flex-wrap items-center justify-between gap-12px">
               <p className="text-14 font-medium leading-140 text-ink-secondary">Free Core</p>
@@ -84,7 +84,7 @@ export default function ProPricingCards({
             </div>
 
             <p className="mt-16px flex flex-wrap items-baseline gap-8px">
-              <span className="text-h2-xs font-medium text-ink-high bp480:text-h2-sm">Free</span>
+              <span className="text-h2-xs font-medium text-ink-high">Free</span>
               <span className="text-14 leading-140 text-ink-secondary">forever</span>
             </p>
             <p className="mt-8px text-14 leading-140 text-ink-secondary bp810:min-h-[40px]">
@@ -92,16 +92,16 @@ export default function ProPricingCards({
               card required.
             </p>
 
-            <div className="mt-24px">
+            <div className="mt-20px">
               <DownloadButton
                 variant="header"
-                className="h-12 w-full justify-center bg-layer-2 px-20px text-14 text-ink-high shadow-hairline-12 hover:bg-layer-3 dark:bg-layer-2 dark:text-ink-high dark:hover:bg-layer-3 bp480:text-16 sm:w-full"
+                className="h-11 w-full justify-center bg-layer-2 px-20px text-14 text-ink-high shadow-hairline-12 hover:bg-layer-3 dark:bg-layer-2 dark:text-ink-high dark:hover:bg-layer-3 sm:w-full"
               >
                 Download Free on Google Play
               </DownloadButton>
             </div>
 
-            <div aria-hidden="true" className="my-28px h-px w-full bg-hairline-12" />
+            <div aria-hidden="true" className="my-24px h-px w-full bg-hairline-12" />
 
             <ul className="space-y-12px">
               {visibleFree.map((item) => (
@@ -135,7 +135,7 @@ export default function ProPricingCards({
           {/* Pro card */}
           <div
             data-testid="pro-card-upgrade"
-            className="relative flex flex-col p-24px bp810:p-36px"
+            className="relative flex flex-col p-24px bp810:p-28px"
           >
             {/* Subtle top brand accent bar */}
             <div
@@ -152,7 +152,7 @@ export default function ProPricingCards({
             </div>
 
             <p className="mt-16px flex flex-wrap items-baseline gap-x-8px gap-y-4px">
-              <span className="text-h2-xs font-medium text-ink-high bp480:text-h2-sm">Go Pro</span>
+              <span className="text-h2-xs font-medium text-ink-high">Go Pro</span>
               <span className="text-14 leading-140 text-ink-secondary">via Google Play</span>
             </p>
             <p className="mt-8px text-14 leading-140 text-ink-secondary bp810:min-h-[40px]">
@@ -160,17 +160,17 @@ export default function ProPricingCards({
               one-time Founder Lifetime.
             </p>
 
-            <div className="mt-24px">
+            <div className="mt-20px">
               <DownloadButton
                 variant="hero"
                 deepLink="pro"
-                className="h-12 w-full justify-center px-20px text-14 bp480:text-16 sm:w-full"
+                className="h-11 w-full justify-center px-20px text-14 sm:w-full"
               >
                 Get GupShupGo Pro
               </DownloadButton>
             </div>
 
-            <div aria-hidden="true" className="my-28px h-px w-full bg-hairline-12" />
+            <div aria-hidden="true" className="my-24px h-px w-full bg-hairline-12" />
 
             <ul className="space-y-12px">
               {visiblePro.map((feature) => (
@@ -190,7 +190,7 @@ export default function ProPricingCards({
         </div>
 
         {/* Inline comparison footer bar — lives inside the comparison table */}
-        <div className="flex flex-col items-center justify-between gap-12px border-t border-hairline-divider bg-layer-1 px-20px py-12px bp810:flex-row bp810:px-36px">
+        <div className="flex flex-col items-center justify-between gap-12px border-t border-hairline-divider bg-layer-1 px-20px py-12px bp810:flex-row bp810:px-28px">
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}

@@ -43,7 +43,11 @@ export default function SiteShell({ children, mainClassName }: SiteShellProps) {
     <div className="flex min-h-screen flex-col bg-layer-0 text-ink-high">
       <SkipLink />
       <SiteHeader />
-      <main id="main-content" tabIndex={-1} className={cn("flex-1 focus:outline-none", mainClassName)}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={cn("flex-1 overflow-x-clip focus:outline-none", mainClassName)}
+      >
         {children}
       </main>
       <SiteFooter />
