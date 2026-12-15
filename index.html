@@ -22,8 +22,6 @@
   <title>GupShupGo — Private Messaging That Works Even Offline (Android)</title>
   <meta name="description"
     content="GupShupGo is a private Android messenger that works even without internet — chat with people nearby over an offline Bluetooth mesh, end-to-end encrypted by default. Free on Google Play." />
-  <meta name="keywords"
-    content="GupShupGo, GupShupGo app, GupShupGo download, GupShupGo Android, private messaging app, encrypted chat, end-to-end encryption, HD video calling, voice calls, offline chat, nearby chat, Bluetooth chat, Wi-Fi Direct messaging, anonymous chat, chat streaks, Android chat app, GupShupGo messaging, GupShupGo private chat, best private chat app, offline messaging app" />
   <meta name="author" content="GupShupGo" />
   <meta name="application-name" content="GupShupGo" />
   <meta name="google-adsense-account" content="ca-pub-8214980075451384" />
@@ -108,8 +106,9 @@
         "HD video & voice calls",
         "Call history",
         "Screen sharing",
-        "Status updates",
+        "Moments (status updates)",
         "Gup Arcade",
+        "GupShupGo Pro",
         "Offline nearby chat",
         "Anonymous chat",
         "QR contact adding",
@@ -117,7 +116,16 @@
         "Contacts & requests",
         "Phone-number sign-in",
         "Notifications & presence",
-        "Light & dark themes"
+        "Themes, wallpapers & app icons",
+        "Send any file",
+        "Message search",
+        "Location sharing",
+        "View-once media",
+        "Link previews",
+        "Gup AI",
+        "Chat Lock & Ghost Mode",
+        "Chat export (TXT & PDF)",
+        "16 languages"
       ],
       "image": "https://www.gupshupgo.app/og-image.png",
       "logo": "https://www.gupshupgo.app/app_icon.png",
@@ -165,7 +173,7 @@
 
   <!-- JSON-LD Structured Data: FAQPage (Rich Snippets)
        Synchronised with the visible FAQ accordion in TrustSection.tsx
-       (PRO_LAUNCHED = false variant). Keep these answers word-for-word
+       (PRO_LAUNCHED = true variant). Keep these answers word-for-word
        identical to the rendered text so Google does not revoke the
        rich snippet. -->
   <script type="application/ld+json">
@@ -175,10 +183,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I start using GupShupGo?",
+          "name": "Is GupShupGo free to use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sign in with your phone number and you get end-to-end encrypted messaging, voice notes, HD voice and video calls, offline nearby chat, anonymous chat, Gup Arcade, and text statuses."
+            "text": "Yes. End-to-end encrypted messaging, HD voice and video calls, offline nearby chat, anonymous chat, Gup Arcade, text, photo, and 30-second video Moments, 1 locked chat, plain-text chat export, and daily Gup AI messages are all free. Optional GupShupGo Pro removes all ads and unlocks expanded AI, HD and 90-second Moments, Unlimited Chat Lock, Ghost Status, styled PDF export, Screen Sharing, and custom themes."
           }
         },
         {
@@ -199,10 +207,18 @@
         },
         {
           "@type": "Question",
+          "name": "What does GupShupGo Pro add?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GupShupGo Pro removes every ad across the app and adds expanded daily Gup AI, unlimited Voice Transcription and Catch-Up summaries, Unlimited Chat Lock, Ghost Status viewing, HD photo and 90-second video Moments, unlimited voice notes, HD media uploads, Screen Sharing, styled PDF chat export, custom wallpapers and app icons, a Pro badge, and one free Bond Restore each week. Choose Weekly, Monthly, Yearly (with a free trial), or a one-time Founder Lifetime pass via Google Play."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How do I delete my account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can request deletion at any time. The full steps, and what happens to your data afterwards, are on the delete your account page."
+            "text": "You can delete your account instantly inside the app under Settings → Delete account, or request deletion by email at any time. The full steps, and what happens to your data and subscriptions afterwards, are on the delete your account page."
           }
         }
       ]
@@ -213,6 +229,26 @@
 
 <body>
   <div id="root"></div>
+  <noscript>
+    <main style="max-width:800px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.6;">
+      <h1>GupShupGo — Private Messaging That Works Even Offline</h1>
+      <p>GupShupGo is an end-to-end encrypted Android messaging app powered by the Signal protocol, featuring offline Bluetooth and Wi-Fi Direct mesh chat, adaptive HD voice and video calls, a zero-knowledge Argon2id Secret Vault, biometric Chat Lock, Gup AI assistant, and 16 native languages.</p>
+      <nav aria-label="Primary links">
+        <ul>
+          <li><a href="/pro">GupShupGo Pro — Plans &amp; Regional Pricing</a></li>
+          <li><a href="/tools">Free Privacy &amp; Messaging Tools</a></li>
+          <li><a href="/compare">Compare GupShupGo vs WhatsApp &amp; Telegram</a></li>
+          <li><a href="/blog">Blog &amp; Privacy Guides</a></li>
+          <li><a href="/faq">Frequently Asked Questions</a></li>
+          <li><a href="/support">Support &amp; Help Centre</a></li>
+          <li><a href="/about">About GupShupGo</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+        </ul>
+      </nav>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.tsx"></script>
 
   <!--Start of Tawk.to Script-->

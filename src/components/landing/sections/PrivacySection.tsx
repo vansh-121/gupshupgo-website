@@ -61,11 +61,12 @@ export default function PrivacySection() {
             </div>
             <div>
               <h3 className="text-25 font-medium leading-120 text-ink-high">
-                PIN-protected Vault
+                PIN-protected Vault &amp; Biometric Chat Lock
               </h3>
               <p className="mt-8px text-16 leading-140 text-ink-high">
-                Move sensitive chats and media into the PIN-protected Vault. It stays locked behind
-                your PIN and out of the main chat list, even if your phone is unlocked.
+                Move sensitive chats and media into the PIN-protected Vault, or lock individual
+                chats behind your fingerprint or screen lock with configurable auto-relock timing
+                (1 locked chat free, unlimited with Pro).
               </p>
             </div>
             <div>

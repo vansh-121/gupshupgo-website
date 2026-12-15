@@ -2,8 +2,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent, RefObject } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "next-themes";
-import { Menu, X } from "lucide-react";
+import {
+  ChevronDown,
+  Crown,
+  Heart,
+  HelpCircle,
+  History,
+  LifeBuoy,
+  Mail,
+  Menu,
+  Wrench,
+  X,
+} from "lucide-react";
 
+import { PRO_LAUNCHED } from "@/config/app";
 import { NAV_SECTIONS } from "@/data/sections";
 import type { SectionId, SectionMeta } from "@/data/sections";
 import { useSectionNavigation } from "@/hooks/useSectionNavigation";
@@ -32,25 +44,72 @@ const MOBILE_PANEL_ID = "site-header-mobile-nav";
 
 
 /**
- * The section links the desktop pill carries, flat, in this order (Req 8.5).
+ * The in-page section anchors the pill carries.
  *
- * Resolved against `NAV_SECTIONS` rather than duplicated as label/href pairs, so
- * the row stays flag-aware: `pro` is absent from `NAV_SECTIONS` while
- * `PRO_LAUNCHED` is false and simply does not render.
+ * Kept intentionally lean (2 homepage anchors + 3 high-intent routes = 5 links
+ * total on desktop) so the floating pill stays sleek, scannable, and balanced
+ * instead of listing every homepage sub-section.
  */
-const DESKTOP_SECTION_IDS: readonly SectionId[] = [
-  "features",
-  "mesh",
-  "arcade",
-  "privacy",
-  "calling",
-  "anonymous",
-  "pro",
-];
+const DESKTOP_SECTION_IDS: readonly SectionId[] = ["features"];
 
 const DESKTOP_SECTIONS: readonly SectionMeta[] = DESKTOP_SECTION_IDS.map((id) =>
   NAV_SECTIONS.find((section) => section.id === id),
 ).filter((section): section is SectionMeta => section !== undefined);
+
+const RESOURCES_PANEL_ID = "site-header-resources-menu";
+
+interface ResourceNavItem {
+  readonly label: string;
+  readonly description: string;
+  readonly to: string;
+  readonly Icon: typeof Wrench;
+  readonly match: (pathname: string) => boolean;
+}
+
+const RESOURCE_LINKS: readonly ResourceNavItem[] = [
+  {
+    label: "Changelog",
+    description: "What's new in every release",
+    to: "/changelog",
+    Icon: History,
+    match: (pathname) => pathname === "/changelog",
+  },
+  {
+    label: "Free Privacy Tools",
+    description: "Audit, PIN check & call data",
+    to: "/tools",
+    Icon: Wrench,
+    match: (pathname) => pathname === "/tools",
+  },
+  {
+    label: "FAQ",
+    description: "Common questions & Pro billing",
+    to: "/faq",
+    Icon: HelpCircle,
+    match: (pathname) => pathname === "/faq",
+  },
+  {
+    label: "Support Centre",
+    description: "Troubleshooting & quick fixes",
+    to: "/support",
+    Icon: LifeBuoy,
+    match: (pathname) => pathname === "/support",
+  },
+  {
+    label: "About GupShupGo",
+    description: "Our mission & privacy principles",
+    to: "/about",
+    Icon: Heart,
+    match: (pathname) => pathname === "/about",
+  },
+  {
+    label: "Contact",
+    description: "Reach our team directly",
+    to: "/contact",
+    Icon: Mail,
+    match: (pathname) => pathname === "/contact",
+  },
+];
 
 /**
  * Pill_Nav foreground variants (Req 8.3).
@@ -377,9 +436,18 @@ export default function SiteHeader() {
   const activeSection = useActiveSection(DESKTOP_SECTION_IDS);
 
   const mobileMenu = useDisclosure();
+  const resourcesMenu = useDisclosure();
+  const closeMobileMenu = mobileMenu.close;
+  const closeResourcesMenu = resourcesMenu.close;
 
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Close open disclosures automatically whenever navigation changes the route.
+  useEffect(() => {
+    closeMobileMenu(false);
+    closeResourcesMenu(false);
+  }, [location.pathname, location.hash, closeMobileMenu, closeResourcesMenu]);
 
   const handleLinkClick =
     (sectionId: SectionId, disclosure?: Disclosure) => (event: MouseEvent<HTMLAnchorElement>) => {
@@ -397,8 +465,14 @@ export default function SiteHeader() {
   const linkClasses = cn(NAV_LINK_BASE, HOVER_CLASSES[foreground]);
   const iconButtonClasses = cn(ICON_BUTTON_BASE, HOVER_CLASSES[foreground]);
 
+  const isProRoute = location.pathname === "/pro";
+  const isCompareRoute =
+    location.pathname === "/compare" || location.pathname.startsWith("/gupshupgo-vs-");
+  const isBlogRoute = location.pathname.startsWith("/blog");
+  const isResourceRoute = RESOURCE_LINKS.some((item) => item.match(location.pathname));
+
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-12px z-50 px-20px bp810:top-16px bp810:px-36px">
+    <header className="pointer-events-none fixed inset-x-0 top-12px z-50 px-12px bp480:px-20px bp810:top-16px bp810:px-36px">
       <div
         ref={navRef}
         style={{ backgroundColor: PILL_BACKGROUND }}
@@ -464,23 +538,16 @@ export default function SiteHeader() {
           aria-label="Main"
           className="flex flex-1 items-center justify-end gap-4px bp1024:ml-8px bp1024:flex-none bp1024:justify-start bp1024:gap-2px"
         >
-          {/* Desktop section links (>=1024px), flat */}
-          <ul className="hidden items-center gap-2px bp1024:flex">
-
+          {/* Desktop primary links (>=1024px) — clean 5-link pill */}
+          <ul className="hidden items-center gap-4px bp1024:flex">
             {DESKTOP_SECTIONS.map((section) => {
-              const isActive = section.id === activeSection;
+              const isActive = location.pathname === "/" && section.id === activeSection;
 
               return (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
                     onClick={handleLinkClick(section.id)}
-                    /*
-                      `location` rather than `page`: these are in-page anchors
-                      into the current document, not links to the current route.
-                      This is the primary signal — the wash below is the visual
-                      echo of it, never a colour-only indicator.
-                    */
                     aria-current={isActive ? "location" : undefined}
                     className={cn(linkClasses, isActive && ACTIVE_CLASSES[foreground])}
                   >
@@ -489,17 +556,105 @@ export default function SiteHeader() {
                 </li>
               );
             })}
+            {PRO_LAUNCHED ? (
+              <li>
+                <Link
+                  to="/pro"
+                  aria-current={isProRoute ? "page" : undefined}
+                  className={cn(linkClasses, "gap-6px", isProRoute && ACTIVE_CLASSES[foreground])}
+                >
+                  <Crown aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-accent" />
+                  <span>Pro</span>
+                </Link>
+              </li>
+            ) : null}
+            <li>
+              <Link
+                to="/compare"
+                aria-current={isCompareRoute ? "page" : undefined}
+                className={cn(linkClasses, isCompareRoute && ACTIVE_CLASSES[foreground])}
+              >
+                Compare
+              </Link>
+            </li>
             <li>
               <Link
                 to="/blog"
-                aria-current={location.pathname.startsWith("/blog") ? "page" : undefined}
-                className={cn(
-                  linkClasses,
-                  location.pathname.startsWith("/blog") && ACTIVE_CLASSES[foreground],
-                )}
+                aria-current={isBlogRoute ? "page" : undefined}
+                className={cn(linkClasses, isBlogRoute && ACTIVE_CLASSES[foreground])}
               >
                 Blog
               </Link>
+            </li>
+            <li className="relative">
+              <button
+                ref={resourcesMenu.triggerRef}
+                type="button"
+                aria-expanded={resourcesMenu.isOpen}
+                aria-controls={RESOURCES_PANEL_ID}
+                onClick={() =>
+                  resourcesMenu.isOpen ? resourcesMenu.close(false) : resourcesMenu.open()
+                }
+                className={cn(
+                  linkClasses,
+                  "gap-4px",
+                  (resourcesMenu.isOpen || isResourceRoute) && ACTIVE_CLASSES[foreground],
+                )}
+              >
+                <span>Resources</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    "h-4 w-4 shrink-0 transition-transform motion-reduce:transition-none",
+                    resourcesMenu.isOpen && "rotate-180",
+                  )}
+                />
+              </button>
+
+              <div
+                id={RESOURCES_PANEL_ID}
+                ref={resourcesMenu.panelRef}
+                hidden={!resourcesMenu.isOpen}
+                onKeyDown={resourcesMenu.onKeyDown}
+                className={cn(
+                  PANEL_BASE,
+                  "right-0 top-[calc(100%+16px)] w-[280px] text-ink-high",
+                )}
+              >
+                <ul aria-label="Resources" className="flex flex-col gap-2px">
+                  {RESOURCE_LINKS.map(({ label, description, to, Icon, match }) => {
+                    const active = match(location.pathname);
+                    return (
+                      <li key={to}>
+                        <Link
+                          to={to}
+                          onClick={() => resourcesMenu.close(false)}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "flex min-h-[44px] items-start gap-12px rounded-8 px-12px py-10px transition-standard motion-reduce:transition-none hover:bg-layer-2 focus-visible:bg-layer-2",
+                            active && "bg-layer-2",
+                          )}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-2px inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-8 bg-pill-soft text-pill-soft-fg"
+                          >
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-14 font-medium leading-120 text-ink-high">
+                              {label}
+                            </span>
+                            <span className="mt-2px block text-12 leading-130 text-ink-secondary">
+                              {description}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </li>
           </ul>
 
@@ -540,14 +695,14 @@ export default function SiteHeader() {
             ref={mobileMenu.panelRef}
             hidden={!mobileMenu.isOpen}
             onKeyDown={mobileMenu.onKeyDown}
-            className={cn(PANEL_BASE, "left-0 right-0 top-[calc(100%+12px)] bp1024:hidden")}
+            className={cn(
+              PANEL_BASE,
+              "left-0 right-0 top-[calc(100%+12px)] max-h-[calc(100dvh-88px)] overflow-y-auto bp1024:hidden",
+            )}
 
           >
-            {/*
-              Every section the page renders, in registry order.
-            */}
-            <ul aria-label="Page sections" className="flex flex-col gap-2px">
-              {NAV_SECTIONS.map((section) => (
+            <ul aria-label="Main navigation" className="flex flex-col gap-2px">
+              {DESKTOP_SECTIONS.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
@@ -558,20 +713,73 @@ export default function SiteHeader() {
                   </a>
                 </li>
               ))}
+              {PRO_LAUNCHED ? (
+                <li key="pro-mobile">
+                  <Link
+                    to="/pro"
+                    onClick={() => mobileMenu.close(false)}
+                    aria-current={isProRoute ? "page" : undefined}
+                    className={cn(
+                      linkClasses,
+                      "w-full gap-8px",
+                      isProRoute && ACTIVE_CLASSES[foreground],
+                    )}
+                  >
+                    <Crown aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-accent" />
+                    <span>GupShupGo Pro</span>
+                  </Link>
+                </li>
+              ) : null}
+              <li key="compare-mobile">
+                <Link
+                  to="/compare"
+                  onClick={() => mobileMenu.close(false)}
+                  aria-current={isCompareRoute ? "page" : undefined}
+                  className={cn(
+                    linkClasses,
+                    "w-full",
+                    isCompareRoute && ACTIVE_CLASSES[foreground],
+                  )}
+                >
+                  Compare
+                </Link>
+              </li>
               <li key="blog-mobile">
                 <Link
                   to="/blog"
                   onClick={() => mobileMenu.close(false)}
-                  aria-current={location.pathname.startsWith("/blog") ? "page" : undefined}
+                  aria-current={isBlogRoute ? "page" : undefined}
                   className={cn(
                     linkClasses,
                     "w-full",
-                    location.pathname.startsWith("/blog") && ACTIVE_CLASSES[foreground],
+                    isBlogRoute && ACTIVE_CLASSES[foreground],
                   )}
                 >
-                  Blog &amp; Guides
+                  Blog
                 </Link>
               </li>
+              <li aria-hidden="true" className="my-4px h-px w-full bg-hairline-12" />
+              <li
+                aria-hidden="true"
+                className="px-12px pb-2px pt-4px text-11 font-medium uppercase leading-120 tracking-wider text-ink-secondary"
+              >
+                Resources
+              </li>
+              {RESOURCE_LINKS.map(({ label, to, match }) => {
+                const active = match(location.pathname);
+                return (
+                  <li key={`mobile-${to}`}>
+                    <Link
+                      to={to}
+                      onClick={() => mobileMenu.close(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(linkClasses, "w-full", active && ACTIVE_CLASSES[foreground])}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </nav>

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import SiteShell from "@/components/layout/SiteShell";
+import PageContainer from "@/components/layout/PageContainer";
 import { MEASURE_CLASSES } from "@/components/Section";
 import SEOHead from "@/components/seo/SEOHead";
 import { SUPPORT_EMAIL } from "@/config/app";
@@ -170,7 +171,7 @@ export default function Contact() {
         canonicalPath="/contact"
       />
 
-      <div className="mx-auto w-full max-w-[1024px] px-20px py-80px bp810:px-36px bp810:py-128px">
+      <PageContainer>
         <Link
           to="/"
           className="mb-40px inline-flex items-center gap-8px text-14 leading-140 text-ink-secondary transition-standard hover:text-ink-high"
@@ -475,7 +476,7 @@ export default function Contact() {
             </div>
           </div>
         </div>
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 }

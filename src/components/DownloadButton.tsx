@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PLAY_STORE_URL } from '@/config/app';
+import { isAndroidBrowser, PLAY_STORE_URL, PRO_ANDROID_INTENT_URL } from '@/config/app';
 
 /**
  * The single Download call-to-action component (Req 1.6).
@@ -32,6 +32,12 @@ const VARIANT_CLASSES: Record<DownloadButtonVariant, string> = {
 export interface DownloadButtonProps {
   /** Visual size/placement preset. Defaults to `header`. */
   variant?: DownloadButtonVariant;
+  /**
+   * When set to `'pro'`, Android mobile browsers use an `intent://` deep link
+   * that opens GupShupGo's in-app Pro screen if installed, falling back to
+   * Google Play automatically if not. Desktop browsers open Google Play.
+   */
+  deepLink?: 'pro';
   /** Visible label. Defaults to "Download on Google Play". */
   children?: ReactNode;
   /** Extra classes merged onto the anchor. */
@@ -40,9 +46,13 @@ export interface DownloadButtonProps {
 
 export function DownloadButton({
   variant = 'header',
+  deepLink,
   children = 'Download on Google Play',
   className,
 }: DownloadButtonProps) {
+  const useAndroidProIntent = deepLink === 'pro' && isAndroidBrowser();
+  const href = useAndroidProIntent ? PRO_ANDROID_INTENT_URL : PLAY_STORE_URL;
+
   return (
     <Button
       asChild
@@ -73,9 +83,9 @@ export function DownloadButton({
       )}
     >
       <a
-        href={PLAY_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={href}
+        target={useAndroidProIntent ? undefined : '_blank'}
+        rel={useAndroidProIntent ? undefined : 'noopener noreferrer'}
         data-testid="download-cta"
       >
         {children}

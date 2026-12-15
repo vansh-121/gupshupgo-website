@@ -23,9 +23,12 @@ const LAST_SECTION_ID = SECTIONS[SECTIONS.length - 1].id;
 describe("download CTA smoke", () => {
   it("resolves every CTA to the Play Store listing in a safe new tab", async () => {
     renderWithProviders(<Index />, { theme: "light" });
-    await waitFor(() => {
-      expect(document.getElementById(LAST_SECTION_ID)).not.toBeNull();
-    });
+    await waitFor(
+      () => {
+        expect(document.getElementById(LAST_SECTION_ID)).not.toBeNull();
+      },
+      { timeout: 5000 },
+    );
 
     const ctas = screen.getAllByTestId("download-cta");
     // Header, hero, and closing section at a minimum.

@@ -5,6 +5,7 @@ import {
   HelpCircle,
   Mail,
   BookOpen,
+  Crown,
   Radio,
   Lock,
   Video,
@@ -14,6 +15,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+import PageContainer from "@/components/layout/PageContainer";
 import SiteShell from "@/components/layout/SiteShell";
 import { MEASURE_CLASSES } from "@/components/Section";
 import SEOHead from "@/components/seo/SEOHead";
@@ -39,9 +41,16 @@ const HELP_CARDS: HelpLink[] = [
   {
     Icon: HelpCircle,
     title: "Frequently Asked Questions",
-    body: "Fast answers on encryption, the Vault, calls, offline chat, and account data.",
+    body: "Fast answers on GupShupGo Pro, encryption, the Vault, Gup AI, calls, offline chat, and account data.",
     to: "/faq",
     cta: "Browse FAQ",
+  },
+  {
+    Icon: Crown,
+    title: "GupShupGo Pro & billing",
+    body: "Compare Free vs Pro, see Weekly, Monthly, Yearly, and Founder Lifetime plans, or check subscription terms.",
+    to: "/pro",
+    cta: "View Pro plans",
   },
   {
     Icon: Radio,
@@ -99,7 +108,7 @@ export default function Support() {
         jsonLd={supportCollectionSchema}
       />
 
-      <div className={`mx-auto w-full ${MEASURE_CLASSES[809]} px-20px py-80px bp810:px-36px bp810:py-128px`}>
+      <PageContainer measure={809}>
         <Link
           to="/"
           className="mb-40px inline-flex items-center gap-8px text-14 leading-140 text-ink-secondary transition-standard hover:text-ink-high"
@@ -192,6 +201,12 @@ export default function Support() {
               </p>
             </div>
             <div className="rounded-8 bg-layer-1 p-16px shadow-hairline-12">
+              <p className="text-15 font-medium leading-140 text-ink-high">My GupShupGo Pro purchase or add-on pack isn't showing up</p>
+              <p className="mt-4px text-14 leading-140 text-ink-secondary">
+                Open the Pro screen inside the app and tap <strong className="font-medium text-ink-high">Restore Purchases</strong> while signed in with the same Google Play account. If you paid via UPI or a delayed payment method, credits activate automatically as soon as Google Play confirms payment. To manage or cancel recurring plans, visit Google Play → Payments &amp; subscriptions.
+              </p>
+            </div>
+            <div className="rounded-8 bg-layer-1 p-16px shadow-hairline-12">
               <p className="text-15 font-medium leading-140 text-ink-high">My video call is stuttering</p>
               <p className="mt-4px text-14 leading-140 text-ink-secondary">
                 Move closer to the router, close other downloads, or turn your camera off briefly so
@@ -215,7 +230,7 @@ export default function Support() {
             for in-depth, step-by-step help.
           </p>
         </div>
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 }

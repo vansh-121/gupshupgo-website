@@ -45,7 +45,7 @@ export default function BlogPreviewSection() {
         </div>
 
         {/* 3-Article Grid */}
-        <div className="grid gap-16px bp810:gap-24px min-[680px]:grid-cols-3">
+        <div className="grid grid-cols-1 gap-16px sm:grid-cols-2 bp810:gap-24px bp1024:grid-cols-3">
           {previewPosts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}

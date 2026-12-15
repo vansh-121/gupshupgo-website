@@ -22,6 +22,9 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const CompareIndex = lazy(() => import("./pages/CompareIndex"));
 const CompareWhatsApp = lazy(() => import("./pages/CompareWhatsApp"));
 const CompareTelegram = lazy(() => import("./pages/CompareTelegram"));
+const ProPage = lazy(() => import("./pages/ProPage"));
+const PrivacyTools = lazy(() => import("./pages/PrivacyTools"));
+const Changelog = lazy(() => import("./pages/Changelog"));
 const PublicProfile = lazy(() => import("./pages/PublicProfile"));
 
 const queryClient = new QueryClient();
@@ -55,6 +58,10 @@ const App = () => (
               <Route path="/compare" element={<CompareIndex />} />
               <Route path="/gupshupgo-vs-whatsapp" element={<CompareWhatsApp />} />
               <Route path="/gupshupgo-vs-telegram" element={<CompareTelegram />} />
+              <Route path="/pro" element={<ProPage />} />
+              <Route path="/open/pro" element={<ProPage />} />
+              <Route path="/tools" element={<PrivacyTools />} />
+              <Route path="/changelog" element={<Changelog />} />
               <Route path="/u/:username" element={<PublicProfile />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

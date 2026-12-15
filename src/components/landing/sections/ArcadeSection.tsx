@@ -65,8 +65,8 @@ export default function ArcadeSection() {
               </h3>
               <p className="mt-8px text-16 leading-140 text-ink-secondary">
                 Chat streaks, called bonds, count every day you and a friend keep talking. Miss a
-                day and streak restore brings the bond back so one busy afternoon does not undo
-                months of conversation.
+                day and Streak Freezes or streak restore (including 1 free weekly Bond Restore with
+                Pro) bring the bond back so one busy afternoon does not undo months of conversation.
               </p>
             </div>
           </Reveal>

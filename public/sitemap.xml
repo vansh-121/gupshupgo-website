@@ -5,7 +5,7 @@
 >
   <url>
     <loc>https://www.gupshupgo.app/</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -18,6 +18,24 @@
       <image:caption>GupShupGo App Icon</image:caption>
       <image:title>GupShupGo Logo</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.gupshupgo.app/pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.gupshupgo.app/tools</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.gupshupgo.app/changelog</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.gupshupgo.app/compare</loc>
@@ -39,8 +57,20 @@
   </url>
   <url>
     <loc>https://www.gupshupgo.app/blog</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.gupshupgo.app/blog/gupshupgo-vs-whatsapp-honest-comparison</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.gupshupgo.app/blog/gupshupgo-vs-telegram-encryption-offline-comparison</loc>
+    <lastmod>2026-10-19</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
@@ -99,43 +129,43 @@
   </url>
   <url>
     <loc>https://www.gupshupgo.app/privacy</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.gupshupgo.app/about</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.gupshupgo.app/contact</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.gupshupgo.app/support</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.gupshupgo.app/faq</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.gupshupgo.app/terms</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.gupshupgo.app/delete-account</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

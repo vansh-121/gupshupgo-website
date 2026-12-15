@@ -42,6 +42,9 @@ const LEGAL_LINKS: readonly FooterLink[] = [
 
 /** Editorial and resource links for SEO discovery. */
 const RESOURCE_LINKS: readonly FooterLink[] = [
+  { to: "/pro", label: "GupShupGo Pro" },
+  { to: "/changelog", label: "Changelog" },
+  { to: "/tools", label: "Free Privacy Tools" },
   { to: "/blog", label: "Blog & Guides" },
   { to: "/compare", label: "Compare Messengers" },
   { to: "/gupshupgo-vs-whatsapp", label: "GupShupGo vs WhatsApp" },

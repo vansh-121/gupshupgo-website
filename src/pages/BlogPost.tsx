@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import SiteShell from "@/components/layout/SiteShell";
+import PageContainer from "@/components/layout/PageContainer";
 import SEOHead from "@/components/seo/SEOHead";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 import BlogCard from "@/components/blog/BlogCard";
@@ -152,7 +153,7 @@ export default function BlogPost() {
         jsonLd={schemas}
       />
 
-      <div className="mx-auto w-full max-w-[1199px] px-20px pt-[88px] pb-72px bp810:px-36px bp810:pt-[104px] bp810:pb-120px">
+      <PageContainer>
         <BlogBreadcrumbs
           items={[
             { label: "Blog", to: "/blog" },
@@ -273,7 +274,7 @@ export default function BlogPost() {
         </div>
 
         {/* Content Layout with Table of Contents */}
-        <div className="mx-auto mt-40px grid max-w-[840px] gap-48px lg:max-w-[1100px] lg:grid-cols-[260px_1fr]">
+        <div className="mx-auto mt-40px grid w-full max-w-[840px] gap-48px lg:max-w-[1199px] lg:grid-cols-[260px_minmax(0,1fr)]">
           {/* Sticky Table of Contents (Desktop) */}
           <aside aria-label="Table of contents" className="hidden lg:block">
             <div className="sticky top-[100px] space-y-12px rounded-16 bg-layer-1 p-20px shadow-hairline-12">
@@ -308,7 +309,7 @@ export default function BlogPost() {
           </aside>
 
           {/* Main Article Body */}
-          <article className="max-w-[760px] space-y-48px text-[17px] leading-[1.7] text-ink-high">
+          <article className="min-w-0 max-w-[760px] space-y-48px text-[17px] leading-[1.7] text-ink-high">
             {/* Quick Summary / Key Takeaway banner */}
             <div className="rounded-16 bg-layer-1 p-20px shadow-hairline-12 sm:p-24px border-l-4 border-brand space-y-8px">
               <p className="text-14 font-semibold uppercase tracking-wider text-ink-accent">
@@ -527,7 +528,7 @@ export default function BlogPost() {
             </div>
           </section>
         )}
-      </div>
+      </PageContainer>
     </SiteShell>
   );
 }

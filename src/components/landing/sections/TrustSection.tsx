@@ -110,13 +110,13 @@ const PRICING_FAQ: FaqEntry = PRO_LAUNCHED
     id: "free",
     question: "Is GupShupGo free to use?",
     answer:
-      "Yes. Messaging, voice notes, HD voice and video calls, offline nearby chat, anonymous chat, Gup Arcade, and text statuses are all free. GupShupGo Pro is optional and lifts limits such as upload size and voice-message length.",
+      "Yes. End-to-end encrypted messaging, HD voice and video calls, offline nearby chat, anonymous chat, Gup Arcade, text, photo, and 30-second video Moments, 1 locked chat, plain-text chat export, and daily Gup AI messages are all free. Optional GupShupGo Pro removes all ads and unlocks expanded AI, HD and 90-second Moments, Unlimited Chat Lock, Ghost Status, styled PDF export, Screen Sharing, and custom themes.",
   }
   : {
     id: "getting-started",
     question: "How do I start using GupShupGo?",
     answer:
-      "Sign in with your phone number and you get end-to-end encrypted messaging, voice notes, HD voice and video calls, offline nearby chat, anonymous chat, Gup Arcade, and text statuses.",
+      "Sign in with your phone number and you get end-to-end encrypted messaging, voice notes, HD voice and video calls, offline nearby chat, anonymous chat, Gup Arcade, and Moments.",
   };
 
 /** The Pro explainer, rendered only once Pro has launched. */
@@ -124,7 +124,7 @@ const PRO_FAQ: FaqEntry = {
   id: "pro",
   question: "What does GupShupGo Pro add?",
   answer:
-    "Photo and video statuses, screen sharing, the exclusive AMOLED, Ocean, Sunset, and Emerald themes, 5-minute voice messages, 50 MB uploads, one free bond restore each week, a Pro badge, and chat export. Pro is sold as a monthly or yearly plan inside the Android app.",
+    "GupShupGo Pro removes every ad across the app and adds expanded daily Gup AI, unlimited Voice Transcription and Catch-Up summaries, Unlimited Chat Lock, Ghost Status viewing, HD photo and 90-second video Moments, unlimited voice notes, HD media uploads, Screen Sharing, styled PDF chat export, custom wallpapers and app icons, a Pro badge, and one free Bond Restore each week. Choose Weekly, Monthly, Yearly (with a free trial), or a one-time Founder Lifetime pass via Google Play.",
 };
 
 const FAQ_ENTRIES: readonly FaqEntry[] = [
@@ -146,8 +146,7 @@ const FAQ_ENTRIES: readonly FaqEntry[] = [
     question: "How do I delete my account?",
     answer: (
       <>
-        You can request deletion at any time. The full steps, and what happens to
-        your data afterwards, are on the{" "}
+        You can delete your account instantly inside the app under Settings → Delete account, or request deletion by email at any time. The full steps, and what happens to your data and subscriptions afterwards, are on the{" "}
         <Link
           to="/delete-account"
           className="font-medium text-ink-accent underline underline-offset-4 transition-standard hover:text-ink-high"
