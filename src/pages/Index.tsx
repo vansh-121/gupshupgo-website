@@ -27,6 +27,7 @@ const PrivacySection = lazy(() => import("@/components/landing/sections/PrivacyS
 const CallingSection = lazy(() => import("@/components/landing/sections/CallingSection"));
 const AnonymousChatSection = lazy(() => import("@/components/landing/sections/AnonymousChatSection"));
 const ProSection = lazy(() => import("@/components/landing/sections/ProSection"));
+const WhatsNewSection = lazy(() => import("@/components/landing/sections/WhatsNewSection"));
 const TrustSection = lazy(() => import("@/components/landing/sections/TrustSection"));
 const CompareSection = lazy(() => import("@/components/landing/sections/CompareSection"));
 const BlogPreviewSection = lazy(() => import("@/components/landing/sections/BlogPreviewSection"));
@@ -45,6 +46,7 @@ export default function Index() {
         <CallingSection />
         <AnonymousChatSection />
         {PRO_LAUNCHED ? <ProSection /> : null}
+        <WhatsNewSection />
         <TrustSection />
         <CompareSection />
         <BlogPreviewSection />

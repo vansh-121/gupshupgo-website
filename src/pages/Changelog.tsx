@@ -80,7 +80,7 @@ export default function Changelog() {
         </nav>
 
         {/* Hero */}
-        <header className="mb-48px bp810:mb-64px">
+        <div className="mb-48px bp810:mb-64px">
           <div className="mb-16px">
             <Pill tint="soft">Latest: v{latest.version}</Pill>
           </div>
@@ -96,7 +96,7 @@ export default function Changelog() {
             <span aria-hidden="true">·</span>
             <span>First release {formatReleaseDate(oldest.date)}</span>
           </p>
-        </header>
+        </div>
 
         {/* Release timeline */}
         <section aria-label="Release history">

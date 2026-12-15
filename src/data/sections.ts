@@ -22,6 +22,7 @@ export type SectionId =
   | 'calling'
   | 'anonymous'
   | 'pro'
+  | 'whats-new'
   | 'trust'
   | 'compare'
   | 'blog'
@@ -76,6 +77,11 @@ export const SECTIONS: readonly SectionMeta[] = [
     id: 'pro',
     navLabel: 'Pro',
     headingText: 'GupShupGo Pro',
+  },
+  {
+    id: 'whats-new',
+    navLabel: null,
+    headingText: 'Updated every few weeks',
   },
   {
     id: 'trust',

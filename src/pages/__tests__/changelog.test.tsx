@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 
 import Changelog from "@/pages/Changelog";
+import WhatsNewSection from "@/components/landing/sections/WhatsNewSection";
 import { RELEASES, formatReleaseDate, releaseAnchorId } from "@/data/changelog";
 import { renderWithProviders } from "@/test/renderWithProviders";
 
@@ -44,10 +45,29 @@ describe("Changelog (/changelog)", () => {
   it("exposes Changelog navigation links in header and footer", () => {
     renderWithProviders(<Changelog />, { route: "/changelog" });
 
+    fireEvent.click(screen.getByRole("button", { name: /Resources/i }));
     const changelogLinks = screen.getAllByRole("link", { name: /Changelog/i });
     expect(changelogLinks.length).toBeGreaterThanOrEqual(2);
     for (const link of changelogLinks) {
       expect(link).toHaveAttribute("href", "/changelog");
+    }
+  });
+});
+
+describe("WhatsNewSection (homepage changelog strip)", () => {
+  it("renders the three newest releases linking to /changelog anchors and full changelog", () => {
+    renderWithProviders(<WhatsNewSection />, { route: "/" });
+
+    expect(screen.getByRole("heading", { name: /Updated every few weeks/i })).toBeInTheDocument();
+    const fullLinks = screen.getAllByRole("link", { name: /Full changelog/i });
+    expect(fullLinks.length).toBeGreaterThanOrEqual(1);
+    for (const link of fullLinks) {
+      expect(link).toHaveAttribute("href", "/changelog");
+    }
+
+    for (const release of RELEASES.slice(0, 3)) {
+      const cardLink = screen.getByRole("link", { name: new RegExp(release.title, "i") });
+      expect(cardLink).toHaveAttribute("href", `/changelog#${releaseAnchorId(release.version)}`);
     }
   });
 });
