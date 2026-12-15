@@ -7,6 +7,7 @@ import {
   Crown,
   Heart,
   HelpCircle,
+  History,
   LifeBuoy,
   Mail,
   Menu,
@@ -66,6 +67,13 @@ interface ResourceNavItem {
 }
 
 const RESOURCE_LINKS: readonly ResourceNavItem[] = [
+  {
+    label: "Changelog",
+    description: "What's new in every release",
+    to: "/changelog",
+    Icon: History,
+    match: (pathname) => pathname === "/changelog",
+  },
   {
     label: "Free Privacy Tools",
     description: "Audit, PIN check & call data",

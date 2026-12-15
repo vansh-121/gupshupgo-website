@@ -43,6 +43,14 @@ const STATIC_ROUTES = [
     body: '<p>Three browser-based utilities that run 100% locally on your device: (1) Messaging Privacy &amp; Metadata Risk Checker to audit WhatsApp, Telegram, Signal, SMS, Instagram DM, and GupShupGo; (2) Vault PIN &amp; Passphrase Strength Analyzer comparing Argon2id vs fast hash brute-force resistance with a secure generator; (3) Voice &amp; Video Call Data Usage Calculator for Opus voice, 480p, 720p HD, 1080p, and Screen Sharing.</p>',
   },
   {
+    path: '/changelog',
+    title: "Changelog — What's New in GupShupGo",
+    description:
+      'Every GupShupGo Android release from v1.0.0 to v1.2.5: GupShupGo Pro, Gup AI, lock-screen calls, offline mesh chat, Signal E2EE, and the security fixes behind them.',
+    heading: 'GupShupGo Changelog',
+    body: '<p>Every GupShupGo Android release, newest first — from v1.0.0 to v1.2.5 including GupShupGo Pro, Voice Note Transcription and Catch-Up AI summaries, Biometric Chat Lock, Deep Links, Native Lock-Screen Incoming Calls, 16-language localization, Send Any File up to 64 MB, View Once media, Offline Mesh Mode, and default Signal-protocol end-to-end encryption.</p>',
+  },
+  {
     path: '/compare',
     title: 'Compare GupShupGo vs WhatsApp & Telegram — Private Android Messaging',
     description:
